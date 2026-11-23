@@ -1,0 +1,15 @@
+# Yeniden uretilebilir ara dosyalar
+scripts/state.pkl
+scripts/*.npy
+scripts/results_rerun.json
+__pycache__/
+.venv/
+# LaTeX yardimci dosyalari (yerel derleme yapilirsa)
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
+*.fdb_latexmk
+*.fls
