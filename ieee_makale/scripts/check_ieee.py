@@ -41,6 +41,23 @@ for c in sorted(cites - keys): P.append(f"tanimsiz atif: {c}")
 uncited = sorted(keys - cites)
 if "\\bstctlcite{IEEEexample:BSTcontrol}" not in body: P.append("bstctlcite eksik")
 
+# 2b. tablo/sekil numaralari (kaynaktaki sira) ile metindeki ilk atif sirasi ayni olmali
+for kind, prefix in [("table", "tab:"), ("figure", "fig:")]:
+    float_order = [re.search(r"\\label\{([^}]+)\}", body[m.start():]).group(1)
+                   for m in re.finditer(r"\\begin\{" + kind + r"\}", body)]
+    first = []
+    for m in re.finditer(r"\\ref\{(" + prefix + r"[^}]+)\}", body):
+        if m.group(1) not in first: first.append(m.group(1))
+    if first != float_order:
+        P.append(f"{kind} atif sirasi numaralarla uyusmuyor: ilk atif {first} / kaynak sirasi {float_order}")
+    for lab in float_order:
+        pos_ref = body.find("\\ref{" + lab + "}")
+        pos_float = body.find("\\label{" + lab + "}")
+        if pos_ref == -1: P.append(f"{lab}: metinde atif yok")
+        elif pos_ref > pos_float + 2000: P.append(f"{lab}: ilk atif float'tan cok sonra")
+# 2c. R^2 tek gosterim
+if "R\\textsuperscript{2}" in body: P.append("R\\textsuperscript{2} kaldi; \\Rkare kullanin")
+
 # 3. denge
 t = re.sub(r"\\[{}%$&#_]", "", body)
 if t.count("{") != t.count("}"): P.append(f"parantez dengesiz: {t.count('{')} / {t.count('}')}")
