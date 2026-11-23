@@ -36,6 +36,9 @@
 \addto\captionsturkish{\renewcommand{\refname}{KAYNAKÇA}}
 \renewcommand{\IEEEkeywordsname}{Anahtar Kelimeler}
 \newcommand{\kod}[1]{\texttt{#1}}
+\newcommand{\Rkare}{\ensuremath{R^2}}   % metin, tablo ve denklemlerde tek gösterim
+% Dar sütunda bölünemeyen uzun kod sözcükleri (ör. TransformedTargetRegressor) için
+\setlength{\emergencystretch}{1.5em}
 \newcommand{\ekanaliz}{\textit{Ek analiz:}~}
 
 \begin{document}
@@ -53,7 +56,7 @@ Marmara Üniversitesi\\
 
 % ---------------------------------------------------------------------
 \begin{abstract}
-Bu çalışmada ikinci el araç ilanlarının özelliklerinden ilan fiyatını tahmin eden bir makine öğrenmesi iş akışı geliştirilmiş ve iki regresyon yöntemi karşılaştırılmıştır. Cars.com ilanlarından derlenen 4.009 kayıtlık açık bir veri setinde marka, model, model yılı, kilometre, yakıt türü, şanzıman, kaza geçmişi ve temiz başlık bilgisi kullanılmıştır. Eksik değer doldurma, ölçekleme ve kategorik kodlama, bilgi sızıntısını önlemek için yalnızca eğitim verisiyle öğrenilen bir işlem hattında uygulanmış; Doğrusal Regresyon ve Rastgele Orman modelleri logaritmik hedef üzerinde verinin \%80'i ile eğitilip \%20'lik test kümesinde değerlendirilmiştir. Doğrusal Regresyon daha düşük ortalama mutlak hata (MAE = \num{19967.905}~USD), Rastgele Orman ise daha düşük kök ortalama kare hata (RMSE = \num{135226.566}~USD) ve daha yüksek R\textsuperscript{2} (\num{0.105}) vermiştir. Ek analizler, düşük R\textsuperscript{2} değerlerinin büyük ölçüde fiyatı 1 milyon USD'yi aşan üç test kaydından kaynaklandığını göstermiştir: bu kayıtlar toplam kare hatanın yaklaşık \%95'ini oluşturmakta, çıkarıldıklarında R\textsuperscript{2} değeri \num{0.631} ve \num{0.654} olmaktadır. Permütasyon önemine göre kilometre, model yılı ve marka en etkili özniteliklerdir.
+Bu çalışmada ikinci el araç ilanlarının özelliklerinden ilan fiyatını tahmin eden bir makine öğrenmesi iş akışı geliştirilmiş ve iki regresyon yöntemi karşılaştırılmıştır. Cars.com ilanlarından derlenen 4.009 kayıtlık açık bir veri setinde marka, model, model yılı, kilometre, yakıt türü, şanzıman, kaza geçmişi ve temiz başlık bilgisi kullanılmıştır. Eksik değer doldurma, ölçekleme ve kategorik kodlama, bilgi sızıntısını önlemek için yalnızca eğitim verisiyle öğrenilen bir işlem hattında uygulanmış; Doğrusal Regresyon ve Rastgele Orman modelleri logaritmik hedef üzerinde verinin \%80'i ile eğitilip \%20'lik test kümesinde değerlendirilmiştir. Doğrusal Regresyon daha düşük ortalama mutlak hata (MAE = \num{19967.905}~USD), Rastgele Orman ise daha düşük kök ortalama kare hata (RMSE = \num{135226.566}~USD) ve daha yüksek \Rkare{} (\num{0.105}) vermiştir. Ek analizler, düşük \Rkare{} değerlerinin büyük ölçüde fiyatı 1 milyon USD'yi aşan üç test kaydından kaynaklandığını göstermiştir: bu kayıtlar toplam kare hatanın yaklaşık \%95'ini oluşturmaktadır. Kayıtların çıkarıldığı duyarlılık analizinde \Rkare{} değeri \num{0.631} ve \num{0.654} olmakla birlikte, bu değerler genel model başarısını göstermez. Permütasyon önemine göre kilometre, model yılı ve marka en etkili özniteliklerdir.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -63,7 +66,7 @@ ikinci el araç, fiyat tahmini, makine öğrenmesi, doğrusal regresyon, rastgel
 \begin{otherlanguage}{english}
 \renewcommand{\IEEEkeywordsname}{Keywords}
 \begin{abstract}
-This study develops a machine learning workflow that predicts the asking price of used cars from listing attributes and compares two regression methods. A public dataset of 4,009 Cars.com listings was used with brand, model, model year, mileage, fuel type, transmission, accident history and clean-title status as features. Imputation, scaling and categorical encoding were implemented in a pipeline fitted on the training data only, to prevent data leakage; Linear Regression and Random Forest models were trained on a log-transformed target using 80\% of the data and evaluated on the remaining 20\%. Linear Regression achieved the lower mean absolute error (MAE = 19,967.905~USD), whereas Random Forest achieved the lower root mean squared error (RMSE = 135,226.566~USD) and the higher R\textsuperscript{2} (0.105). Additional analyses show that the low R\textsuperscript{2} values are driven mainly by three test records priced above 1 million USD, which account for approximately 95\% of the total squared error; excluding them yields R\textsuperscript{2} values of 0.631 and 0.654. Permutation importance identifies mileage, model year and brand as the most influential features.
+This study develops a machine learning workflow that predicts the asking price of used cars from listing attributes and compares two regression methods. A public dataset of 4,009 Cars.com listings was used with brand, model, model year, mileage, fuel type, transmission, accident history and clean-title status as features. Imputation, scaling and categorical encoding were implemented in a pipeline fitted on the training data only, to prevent data leakage; Linear Regression and Random Forest models were trained on a log-transformed target using 80\% of the data and evaluated on the remaining 20\%. Linear Regression achieved the lower mean absolute error (MAE = 19,967.905~USD), whereas Random Forest achieved the lower root mean squared error (RMSE = 135,226.566~USD) and the higher \Rkare{} (0.105). Additional analyses show that the low \Rkare{} values are driven mainly by three test records priced above 1 million USD, which account for approximately 95\% of the total squared error. In a sensitivity analysis that excludes them, \Rkare{} rises to 0.631 and 0.654; these values do not by themselves demonstrate general model performance. Permutation importance identifies mileage, model year and brand as the most influential features.
 \end{abstract}
 \begin{IEEEkeywords}
 used cars, price prediction, machine learning, linear regression, random forest, permutation importance
@@ -77,9 +80,9 @@ used cars, price prediction, machine learning, linear regression, random forest,
 
 Lessmann ve Vo{\ss}~\cite{lessmann2017}, araçların yeniden satış fiyatı tahmininde farklı regresyon yöntemlerini karşılaştırmış; doğruluğun yönteme, ek bilgilerin varlığına ve veri heterojenliğine bağlı olduğunu göstermiş ve Rastgele Orman'ın bu problemde etkili sonuçlar verebildiğini raporlamıştır. Gao~\cite{gao2024}, çoklu doğrusal regresyon ile Rastgele Orman'ı karşılaştırmış ve incelediği veri setinde Rastgele Orman'ın daha başarılı olduğunu, üretim yılı ile kilometrenin önemli değişkenler olduğunu belirtmiştir.
 
-Bu çalışmanın amacı, açık bir ilan veri seti üzerinde Doğrusal Regresyon (LR) ve Rastgele Orman (RF) modellerini aynı veri hazırlama hattı, aynı eğitim--test ayrımı ve aynı metriklerle karşılaştırmaktır. Çalışmanın katkıları şunlardır: (i)~bilgi sızıntısını önleyen, tekrarlanabilir bir ön işleme ve modelleme hattı; (ii)~iki modelin MAE, RMSE ve R\textsuperscript{2} ile karşılaştırılması; (iii)~sonuçların uç değerlere duyarlılığını ve özniteliklerin katkısını inceleyen ek analizler.
+Bu çalışmanın amacı, açık bir ilan veri seti üzerinde Doğrusal Regresyon (LR) ve Rastgele Orman (RF) modellerini aynı veri hazırlama hattı, aynı eğitim--test ayrımı ve aynı metriklerle karşılaştırmaktır. Çalışmanın katkıları şunlardır: (i)~bilgi sızıntısını önleyen, tekrarlanabilir bir ön işleme ve modelleme hattı; (ii)~iki modelin MAE, RMSE ve \Rkare{} ile karşılaştırılması; (iii)~sonuçların uç değerlere duyarlılığını ve özniteliklerin katkısını inceleyen ek analizler.
 
-Makalede iki tür sonuç birbirinden ayrılmıştır. \emph{Özgün sonuçlar}, proje ekibinin Google Colab notebook'unda elde ettiği ve Tablo~\ref{tab:ozgun} içinde değiştirilmeden verilen metriklerdir. \emph{Ek analizler} ise özgün kodun aynı veri ve ayarlarla yeniden çalıştırılmasıyla bu makale için üretilmiştir (Bölüm~\ref{sec:ek-yontem}); bu analizlere ait şekil ve tablo açıklamaları ``Ek analiz'' ifadesiyle başlamaktadır.
+Makalede iki tür sonuç birbirinden ayrılmıştır. \emph{Özgün sonuçlar}, proje ekibinin Google Colab notebook'unda elde ettiği ve Bölüm~\ref{sec:ozgun} içinde değiştirilmeden verilen metriklerdir. \emph{Ek analizler} ise özgün kodun aynı veri ve ayarlarla yeniden çalıştırılmasıyla bu makale için üretilmiştir (Bölüm~\ref{sec:ek-yontem}); bu analizlere ait şekil ve tablo açıklamaları ``Ek analiz'' ifadesiyle başlamaktadır.
 
 % =====================================================================
 \section{YÖNTEM}\label{sec:yontem}
@@ -111,7 +114,7 @@ Değişken & Tür & Farklı değer & Eksik (\%) \\
 \end{tabular}
 \end{table}
 
-Fiyat dağılımı belirgin biçimde sağa çarpıktır: ortalama \num{44553.19}~USD, medyan \num{31000}~USD'dir (Şekil~\ref{fig:fiyat}). Fiyatı 1 milyon USD'yi aşan üç kayıt bulunmaktadır (Tablo~\ref{tab:uc}). Bunlardan 2005 model Maserati Quattroporte için girilen \num{2954083}~USD değeri olası bir veri giriş hatası izlenimi verse de kaynağından doğrulanamamış ve veri setinde tutulmuştur.
+Fiyat dağılımı belirgin biçimde sağa çarpıktır: ortalama \num{44553.19}~USD, medyan \num{31000}~USD'dir (Şekil~\ref{fig:fiyat}). Fiyatı 1 milyon USD'yi aşan üç kayıt bulunmaktadır (ayrıntılar Bölüm~\ref{sec:ek-bulgular}). Bunlardan 2005 model Maserati Quattroporte için girilen \num{2954083}~USD değeri olası bir veri giriş hatası izlenimi verse de kaynağından doğrulanamamış ve veri setinde tutulmuştur.
 
 \begin{figure}[!t]
 \centering
@@ -130,21 +133,23 @@ Metin olarak tutulan fiyat (ör. ``\$10,300'') ve kilometre (ör. ``51,000 mi.''
 
 \subsection{Modeller}
 
-Doğrusal Regresyon, hedefi girdilerin doğrusal birleşimi olarak modeller ve katsayıları en küçük kareler yöntemiyle bulur~\cite{james2021}:
-\begin{equation}\label{eq:lr}
-  \hat{z} = \beta_0 + \textstyle\sum_{j=1}^{p} \beta_j x_j .
-\end{equation}
-Rastgele Orman~\cite{breiman2001}, önyükleme örneklemleriyle eğitilen $B$ karar ağacının tahminlerinin ortalamasını alır~\cite{hastie2009}:
-\begin{equation}\label{eq:rf}
-  \hat{z}(\mathbf{x}) = \frac{1}{B} \textstyle\sum_{b=1}^{B} T_b(\mathbf{x}) .
-\end{equation}
-RF için $B = 250$ ve \kod{min\_samples\_leaf} $= 2$ kullanılmış, diğer ayarlar kütüphane varsayılanlarında bırakılmıştır (her bölünmede tüm öznitelikler değerlendirilir, \kod{max\_features} $= 1{,}0$). LR'de düzenlileştirme yoktur. Hiperparametre araması yapılmamıştır.
-
-Her iki model de \kod{TransformedTargetRegressor} ile sağa çarpık hedefin logaritması üzerinde eğitilmiştir:
+Her iki model de \kod{TransformedTargetRegressor} ile sağa çarpık fiyatın ($y$) logaritması üzerinde eğitilmiş; modelin ürettiği $\hat{z}$ tahmini dolar ölçeğine geri çevrilmiştir:
 \begin{equation}\label{eq:log}
   z = \log(1 + y), \qquad \hat{y} = \max\bigl(\exp(\hat{z}) - 1,\, 0\bigr).
 \end{equation}
 Logaritmik ölçekteki tahminin doğrudan geri dönüştürülmesi, dolar ölçeğindeki ortalamayı düşük tahmin etme eğilimindedir~\cite{duan1983}.
+
+Doğrusal Regresyon, $z$'yi girdilerin doğrusal birleşimi olarak modeller ve katsayıları en küçük kareler yöntemiyle bulur~\cite{james2021}:
+\begin{equation}\label{eq:lr}
+  \hat{z} = \beta_0 + \textstyle\sum_{j=1}^{p} \beta_j x_j ,
+\end{equation}
+burada $x_j$ ön işleme sonrası girdileri, $p$ girdi sayısını ($p = 203$), $\beta_j$ ise katsayıları göstermektedir. Girdi matrisi büyük ölçüde one-hot sütunlardan oluşan seyrek bir matris olduğundan scikit-learn en küçük kareler çözümünü yinelemeli \kod{lsqr} yöntemiyle hesaplar. LR'de düzenlileştirme yoktur.
+
+Rastgele Orman~\cite{breiman2001}, önyükleme örneklemleriyle eğitilen $B$ karar ağacının tahminlerinin ortalamasını alır~\cite{hastie2009}:
+\begin{equation}\label{eq:rf}
+  \hat{z}(\mathbf{x}) = \frac{1}{B} \textstyle\sum_{b=1}^{B} T_b(\mathbf{x}) ,
+\end{equation}
+burada $T_b(\mathbf{x})$, $b$. ağacın $\mathbf{x}$ girdisi için tahminidir. RF için $B = 250$ ve \kod{min\_samples\_leaf} $= 2$ kullanılmış, diğer ayarlar kütüphane varsayılanlarında bırakılmıştır: ağaçlarda derinlik sınırı yoktur, bölünme ölçütü kare hatadır ve her bölünmede tüm öznitelikler değerlendirilir (\kod{max\_features} $= 1{,}0$). Bu davranış scikit-learn 1.1 ve sonraki sürümlerin varsayılanıdır; notebook'taki \kod{min\_frequency} parametresi en az 1.1 sürümünü gerektirdiğinden Colab'daki ayarların da aynı olduğu sonucuna varılmaktadır. Hiperparametre araması yapılmamıştır.
 
 \subsection{Deney Düzeni ve Metrikler}
 
@@ -165,9 +170,9 @@ Ek analizler için özgün kod, yalnızca veri okuma adımı değiştirilerek ye
 % =====================================================================
 \section{BULGULAR VE TARTIŞMA}\label{sec:bulgular}
 
-\subsection{Özgün Sonuçlar}
+\subsection{Özgün Sonuçlar}\label{sec:ozgun}
 
-Tablo~\ref{tab:ozgun}, notebook'taki sonuç tablosunu değiştirmeden vermektedir. LR, MAE bakımından RF'den yaklaşık \num{382}~USD daha iyi; RF ise RMSE bakımından yaklaşık \num{2978}~USD daha iyi ve R\textsuperscript{2} değeri daha yüksektir. Dolayısıyla daha iyi model seçilen metriğe bağlıdır. Her iki modelin R\textsuperscript{2} değeri düşüktür ve RMSE'nin MAE'nin altı katını aşması, hataların az sayıdaki çok büyük hatada yoğunlaştığını düşündürmektedir.
+Tablo~\ref{tab:ozgun}, notebook'taki sonuç tablosunu değiştirmeden vermektedir. LR, MAE bakımından RF'den yaklaşık \num{382}~USD daha iyi; RF ise RMSE bakımından yaklaşık \num{2978}~USD daha iyi ve \Rkare{} değeri daha yüksektir. Dolayısıyla daha iyi model seçilen metriğe bağlıdır. Her iki modelin \Rkare{} değeri düşüktür ve RMSE'nin MAE'nin altı katını aşması, hataların az sayıdaki çok büyük hatada yoğunlaştığını düşündürmektedir.
 
 \begin{table}[!t]
 \caption{Test Kümesinde Model Performansı (Özgün Notebook Çıktısı, $n = 802$)}
@@ -176,7 +181,7 @@ Tablo~\ref{tab:ozgun}, notebook'taki sonuç tablosunu değiştirmeden vermektedi
 \footnotesize
 \begin{tabular}{@{}l r r r@{}}
 \toprule
-Model & MAE (USD) & RMSE (USD) & R\textsuperscript{2} \\
+Model & MAE (USD) & RMSE (USD) & \Rkare{} \\
 \midrule
 Doğrusal Regresyon & \textbf{\num{19967.905}} & \num{138204.826} & \num{0.066} \\
 Rastgele Orman     & \num{20349.449} & \textbf{\num{135226.566}} & \textbf{\num{0.105}} \\
@@ -184,11 +189,11 @@ Rastgele Orman     & \num{20349.449} & \textbf{\num{135226.566}} & \textbf{\num{
 \end{tabular}
 \end{table}
 
-\subsection{Ek Analizler}
+\subsection{Ek Analizler}\label{sec:ek-bulgular}
 
-\emph{Yeniden üretim.} Yeniden çalıştırmada eğitim ve test kümeleri birebir aynı elde edilmiştir. LR metrikleri bir sentten küçük farkla (MAE \num{19967.915}~USD), RF metrikleri \%0,02'nin altında farkla (MAE \num{20352.878}~USD, RMSE \num{135231.022}~USD, R\textsuperscript{2} \num{0.105}) yeniden üretilmiştir. RF'deki küçük fark kütüphane sürümü farkıyla açıklanabilir ve hiçbir sonucu değiştirmemektedir. Aşağıdaki değerler bu yeniden çalıştırmaya aittir.
+\emph{Yeniden üretim.} Yeniden çalıştırmada eğitim ve test kümeleri birebir aynı elde edilmiştir. LR metrikleri bir sentten küçük farkla (MAE \num{19967.915}~USD), RF metrikleri \%0,02'nin altında farkla (MAE \num{20352.878}~USD, RMSE \num{135231.022}~USD, \Rkare{} \num{0.105}) yeniden üretilmiştir. LR'deki fark, çözümün yinelemeli \kod{lsqr} yöntemiyle hesaplanmasından; RF'deki fark ise kütüphane sürümü farkından kaynaklanıyor olabilir. Bu farklar hiçbir sonucu değiştirmemektedir. Aşağıdaki değerler bu yeniden çalıştırmaya aittir.
 
-\emph{Gerçek ve tahmin edilen fiyatlar.} Şekil~\ref{fig:gercek-tahmin}, kayıtların büyük çoğunluğunun her iki modelde de kusursuz tahmin çizgisi çevresinde benzer genişlikte bir bantta yer aldığını göstermektedir. Belirgin sapma, fiyatı 1 milyon USD'yi aşan üç kayıttadır: bu kayıtlar için LR en fazla \num{51921}~USD, RF en fazla \num{138550}~USD tahmin etmiştir (Tablo~\ref{tab:uc}). Eğitim kümesindeki en yüksek fiyat \num{749950}~USD olduğundan, eğitim aralığının dışına tahmin üretemeyen RF'nin bu kayıtları doğru tahmin etmesi zaten mümkün değildir.
+\emph{Gerçek ve tahmin edilen fiyatlar.} Şekil~\ref{fig:gercek-tahmin}'de uç kayıtlar dışındaki noktalar iki modelde de kusursuz tahmin çizgisi boyunca dağılmakla birlikte, sapmalar küçük değildir: tahminlerin yalnızca yaklaşık yarısı (LR'de \%54,1, RF'de \%52,2) gerçek fiyatın $\pm$\%25'i içindedir. İki modelin saçılımı görsel olarak benzerdir; bu gözlem, aşağıda verilen artık istatistikleriyle de tutarlıdır. En büyük sapmalar fiyatı 1 milyon USD'yi aşan üç kayıttadır: bu kayıtlar için LR en fazla \num{51921}~USD, RF en fazla \num{138550}~USD tahmin etmiştir (Tablo~\ref{tab:uc}). Eğitim kümesindeki en yüksek fiyat \num{749950}~USD olduğundan, eğitim aralığının dışına tahmin üretemeyen RF'nin bu kayıtları doğru tahmin etmesi zaten mümkün değildir.
 
 \begin{figure}[!t]
 \centering
@@ -213,7 +218,7 @@ Kayıt & Gerçek & LR & RF \\
 \end{tabular}
 \end{table}
 
-\emph{Uç değerlere duyarlılık.} Bu üç kayıt toplam kare hatanın LR'de \%95,4'ünü, RF'de \%95,5'ini oluşturmaktadır. Kayıtlar değerlendirmeden çıkarıldığında RMSE yaklaşık beşte birine düşmekte, R\textsuperscript{2} ise LR için \num{0.631}, RF için \num{0.654} olmaktadır (Tablo~\ref{tab:duyarlilik}). Modellerin göreli sıralaması değişmemektedir. Medyan mutlak hata (MdAE) uç kayıtlardan neredeyse etkilenmemekte ve yaklaşık \num{6000}--\num{6600}~USD düzeyinde kalmaktadır.
+\emph{Uç değerlere duyarlılık.} Bu üç kayıt toplam kare hatanın LR'de \%95,4'ünü, RF'de \%95,5'ini oluşturmaktadır. Kayıtlar değerlendirmeden çıkarıldığında RMSE yaklaşık beşte birine düşmekte, \Rkare{} ise LR için \num{0.631}, RF için \num{0.654} olmaktadır (Tablo~\ref{tab:duyarlilik}). Modellerin göreli sıralaması değişmemektedir. Medyan mutlak hata (MdAE) uç kayıtlardan neredeyse etkilenmemekte ve yaklaşık \num{6000}--\num{6600}~USD düzeyinde kalmaktadır. Bu değerler yalnızca bir duyarlılık analizidir: kayıtlar sonuçlar görüldükten sonra ve modeller yeniden eğitilmeden çıkarılmıştır. Bu nedenle uç kayıtlar hariç elde edilen \Rkare{} değerleri modellerin genel başarısını kanıtlamaz ve yeni verilerdeki performansın bir tahmini olarak yorumlanmamalıdır.
 
 \begin{table}[!t]
 \caption{Ek Analiz: Fiyatı 1 Milyon USD'yi Aşan Üç Kayıt Dahil ve Hariç Test Metrikleri (USD)}
@@ -223,7 +228,7 @@ Kayıt & Gerçek & LR & RF \\
 \setlength{\tabcolsep}{4.5pt}
 \begin{tabular}{@{}l l r r r r@{}}
 \toprule
-Model & Küme ($n$) & MAE & RMSE & R\textsuperscript{2} & MdAE \\
+Model & Küme ($n$) & MAE & RMSE & \Rkare{} & MdAE \\
 \midrule
 LR & Tümü (802)   & \num{19968} & \num{138205} & \num{0.066} & \num{6058} \\
    & Hariç (799)  & \textbf{\num{12052}} & \num{29626} & \num{0.631} & \textbf{\num{6012}} \\
@@ -234,7 +239,7 @@ RF & Tümü (802)   & \num{20353} & \num{135231} & \num{0.105} & \num{6576} \\
 \end{tabular}
 \end{table}
 
-\emph{Artıklar.} Logaritmik ölçekte artıkların ortalaması LR için \num{0.004}, RF için \num{-0.015}; standart sapması sırasıyla \num{0.464} ve \num{0.462}'dir. Tahminlerin \%25 yakınlıkta olduğu kayıtların oranı \%54,1 (LR) ve \%52,2'dir (RF). Dolar ölçeğinde ise ortalama artık \num{-10250}~USD (LR) ve \num{-11537}~USD (RF), medyan artık \num{830}~USD ve \num{-134}~USD'dir; yani ortalamadaki düşük tahmin, tipik kayıtlardan değil yüksek fiyatlı az sayıdaki kayıttan kaynaklanmaktadır.
+\emph{Artıklar.} Logaritmik ölçekte artıkların ortalaması LR için \num{0.004}, RF için \num{-0.015}; standart sapması sırasıyla \num{0.464} ve \num{0.462}'dir; yani iki modelin tipik göreli hatası neredeyse aynıdır. Dolar ölçeğinde ise ortalama artık \num{-10250}~USD (LR) ve \num{-11537}~USD (RF), medyan artık \num{830}~USD ve \num{-134}~USD'dir; yani ortalamadaki düşük tahmin, tipik kayıtlardan değil yüksek fiyatlı az sayıdaki kayıttan kaynaklanmaktadır.
 
 \emph{Permütasyon önemi.} RF modelinde en etkili öznitelikler kilometre, model yılı ve markadır (Şekil~\ref{fig:permutasyon}). Şanzıman, model ve yakıt türünün katkısı küçük, kaza geçmişinin katkısı sıfıra yakın, \kod{clean\_title} özniteliğinin katkısı ise tam olarak sıfırdır. Dolar ölçeğindeki MAE ile hesaplandığında marka, model yılının önüne geçmektedir (\num{6381} ve \num{4018}~USD artış); bu ölçek yüksek fiyatlı kayıtlardan daha fazla etkilenir.
 
@@ -247,7 +252,7 @@ RF & Tümü (802)   & \num{20353} & \num{135231} & \num{0.105} & \num{6576} \\
 
 \subsection{Tartışma}
 
-\emph{Metriklerin yorumu.} Özgün R\textsuperscript{2} değerleri modellerin fiyatı neredeyse hiç açıklayamadığı izlenimini verse de ek analizler bu tablonun üç kayıttan kaynaklandığını göstermektedir. Kare hataya dayalı RMSE ve R\textsuperscript{2}, tek bir çok büyük hatadan güçlü biçimde etkilenir~\cite{willmott2005,chai2014}. Üç uç kaydın üçünün de rastgele ayrımda test kümesine düşmesi, tek bir test kümesine dayanan metriklerin bu veri setinde ayrıma çok duyarlı olduğunu göstermektedir. Özgün metrikler belirlenen test kümesi için doğrudur; ancak tipik ilanlardaki performansı yansıtmamaktadır.
+\emph{Metriklerin yorumu.} Özgün \Rkare{} değerleri modellerin fiyatı neredeyse hiç açıklayamadığı izlenimini verse de ek analizler bu tablonun üç kayıttan kaynaklandığını göstermektedir. Kare hataya dayalı RMSE ve \Rkare{}, tek bir çok büyük hatadan güçlü biçimde etkilenir~\cite{willmott2005,chai2014}. Üç uç kaydın üçünün de rastgele ayrımda test kümesine düşmesi, tek bir test kümesine dayanan metriklerin bu veri setinde ayrıma çok duyarlı olduğunu göstermektedir. Özgün metrikler belirlenen test kümesi için doğrudur; ancak tipik ilanlardaki performans hakkında tek başına sınırlı bilgi verir. Uç kayıtlar hariç tutulduğunda elde edilen daha yüksek \Rkare{} değerleri de yalnızca bu duyarlılığı gösterir; genel performansın güvenilir bir ölçümü için çapraz doğrulama gereklidir.
 
 \emph{Modellerin yakın performansı.} Logaritmik hedef, kilometre, model yılı ve marka ile fiyat arasındaki ilişkiyi yaklaşık doğrusal hâle getirdiği için LR ilişkinin önemli bir bölümünü yakalayabilmektedir. Model adlarının büyük çoğunluğunun seyrek kategoride birleşmesi ve motor bilgisinin kullanılmaması, donanım ve performans farklarının iki modele de yansımamasına yol açmaktadır. RF'nin hiperparametreleri de ayarlanmamıştır. Farkların istatistiksel anlamlılığı test edilmemiştir.
 
@@ -258,7 +263,7 @@ RF & Tümü (802)   & \num{20353} & \num{135231} & \num{0.105} & \num{6576} \\
 % =====================================================================
 \section{SONUÇ}\label{sec:sonuc}
 
-Bu çalışmada 4.009 ikinci el araç ilanı üzerinde, bilgi sızıntısını önleyen bir işlem hattıyla Doğrusal Regresyon ve Rastgele Orman modelleri karşılaştırılmıştır. Özgün sonuçlara göre LR MAE bakımından (\num{19967.905}~USD), RF ise RMSE (\num{135226.566}~USD) ve R\textsuperscript{2} (\num{0.105}) bakımından daha iyidir; aradaki farklar küçüktür ve metriğe bağlıdır. Ek analizler, düşük R\textsuperscript{2} değerlerinin başlıca nedeninin test kümesine düşen ve fiyatı 1 milyon USD'yi aşan üç kayıt olduğunu, bu kayıtlar hariç tutulduğunda R\textsuperscript{2} değerinin \num{0.631} (LR) ve \num{0.654} (RF) olduğunu göstermiştir. Kilometre, model yılı ve marka en etkili özniteliklerdir; \kod{clean\_title} ise modele katkı sağlamamaktadır.
+Bu çalışmada 4.009 ikinci el araç ilanı üzerinde, bilgi sızıntısını önleyen bir işlem hattıyla Doğrusal Regresyon ve Rastgele Orman modelleri karşılaştırılmıştır. Özgün sonuçlara göre LR MAE bakımından (\num{19967.905}~USD), RF ise RMSE (\num{135226.566}~USD) ve \Rkare{} (\num{0.105}) bakımından daha iyidir; aradaki farklar küçüktür ve metriğe bağlıdır. Ek analizler, düşük \Rkare{} değerlerinin başlıca nedeninin test kümesine düşen ve fiyatı 1 milyon USD'yi aşan üç kayıt olduğunu, bu kayıtların hariç tutulduğu duyarlılık analizinde \Rkare{} değerinin \num{0.631} (LR) ve \num{0.654} (RF) olduğunu göstermiştir; bu değerler genel model başarısının kanıtı değildir. Kilometre, model yılı ve marka en etkili özniteliklerdir; \kod{clean\_title} ise modele katkı sağlamamaktadır.
 
 Gelecek çalışmalarda tekrarlı $k$-katlı çapraz doğrulama ile daha güvenilir bir değerlendirme yapılması, uç kayıtların kaynağından kontrol edilmesi, eksik değerlerin anlamlı kategorilerle işlenmesi, motor bilgisinden beygir gücü ve motor hacmi gibi özniteliklerin çıkarılması, RF hiperparametrelerinin ayarlanması ve logaritmik geri dönüşüm yanlılığının düzeltilmesi~\cite{duan1983} önerilmektedir.
 
