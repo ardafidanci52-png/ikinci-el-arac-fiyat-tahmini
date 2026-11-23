@@ -28,7 +28,7 @@ plt.rcParams.update({
     "xtick.major.size": 2.5, "ytick.major.size": 2.5,
     "axes.spines.top": False, "axes.spines.right": False,
     "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.4, "axes.axisbelow": True,
-    "pdf.fonttype": 42, "savefig.bbox": "tight", "savefig.pad_inches": 0.015,
+    "pdf.fonttype": 42, "savefig.bbox": "standard",  # sabit 3,5 in sayfa: tum sekillerde ayni punto
 })
 W = 3.5  # inch: IEEEtran conference sutun genisligi
 
@@ -69,6 +69,7 @@ for p in veri.price[veri.price > 1e6]:
 ax.text(1.6e6, 52, "> 1 mn USD\n3 kayıt", color=GRAY, fontsize=6.5, ha="center", va="bottom")
 ax.set_xlabel("Fiyat (USD, logaritmik ölçek)"); ax.set_ylabel("İlan sayısı")
 ax.grid(axis="x", visible=False)
+fig.tight_layout(pad=0.25)
 fig.savefig(f"{out}/fiyat_dagilimi.pdf"); plt.close(fig)
 
 # --- ek analiz sekilleri (yeniden kurulan modeller) ---
@@ -93,7 +94,7 @@ for ax, (ad, t) in zip(axes, tahmin.items()):
     ax.set_title(ad_tr[ad], loc="left", fontsize=7.5)
     ax.set_xlabel("Gerçek fiyat (USD)")
 axes[0].set_ylabel("Tahmin (USD)")
-fig.tight_layout(w_pad=0.6)
+fig.tight_layout(pad=0.25, w_pad=0.6)
 fig.savefig(f"{out}/gercek_tahmin.pdf"); plt.close(fig)
 
 # Sekil 3 - permutasyon onemi (RF, log olcekte MAE artisi)
@@ -107,5 +108,6 @@ ax.set_yticks(range(len(pm)), pm.feature, family="DejaVu Sans Mono", fontsize=6.
 ax.set_xlabel("Log ölçekte MAE artışı (10 tekrar, ort. ± std)")
 ax.set_xlim(0, 0.34); ax.grid(axis="y", visible=False)
 ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.2f}".replace(".", ",")))
+fig.subplots_adjust(left=0.25, right=0.98, bottom=0.22, top=0.97)  # es-aralikli etiketler tight_layout ile kirpiliyordu
 fig.savefig(f"{out}/permutasyon_onemi.pdf"); plt.close(fig)
 print("ok")
