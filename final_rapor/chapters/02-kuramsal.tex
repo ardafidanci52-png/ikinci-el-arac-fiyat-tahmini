@@ -1,0 +1,52 @@
+% =====================================================================
+%  2. Kuramsal Arka Plan ve İlgili Çalışmalar
+% =====================================================================
+\chapter{Kuramsal Arka Plan ve İlgili Çalışmalar}\label{ch:kuramsal}
+
+Bu bölüm, projede kullanılan yöntemlerin kuramsal temelini özetlemektedir. Burada anlatılan kavramlar genel literatüre aittir; projede bunların hangi ayarlarla uygulandığı \bolref{ch:yontem} içinde ayrıca açıklanmıştır.
+
+\section{İkinci El Araç Fiyat Tahmini Üzerine Çalışmalar}
+
+\textcite{lessmann2017}, araçların yeniden satış fiyatlarının tahmininde farklı regresyon yöntemlerini karşılaştırmış; tahmin doğruluğunun kullanılan yönteme, ek bilgilerin kullanılabilirliğine ve veri içindeki heterojenliğe bağlı olduğunu göstermiş ve Rastgele Orman'ın bu problemde etkili sonuçlar verebildiğini raporlamıştır. \textcite{gao2024}, ikinci el araç fiyat tahmininde çoklu doğrusal regresyon ile Rastgele Orman yöntemlerini karşılaştırmış ve incelenen veri setinde Rastgele Orman'ın daha başarılı olduğunu, üretim yılı ile kilometrenin fiyat üzerinde önemli değişkenler olduğunu belirtmiştir. Bu çalışmalar, projede bir doğrusal model ile bir topluluk (ensemble) modelinin karşılaştırılması tercihine dayanak oluşturmaktadır.
+
+\section{Doğrusal Regresyon}
+
+Doğrusal regresyon, hedef değişkeni girdi değişkenlerinin doğrusal bir birleşimi olarak modeller \parencite{james2021}:
+\begin{equation}\label{eq:lr}
+  \hat{y} = \beta_0 + \sum_{j=1}^{p} \beta_j x_j ,
+\end{equation}
+burada $x_j$ girdi değişkenlerini, $\beta_j$ ise modelin öğrendiği katsayıları göstermektedir. Katsayılar, en küçük kareler yöntemiyle (OLS) eğitim verisindeki kare hataların toplamı en aza indirilerek bulunur:
+\begin{equation}\label{eq:ols}
+  \min_{\beta}\; \sum_{i=1}^{n} \bigl(y_i - \hat{y}_i\bigr)^2 .
+\end{equation}
+Kategorik değişkenler, her kategori için 0/1 değerli bir sütun oluşturan \emph{one-hot} kodlama ile modele dahil edilebilir. Yöntemin yorumlanabilir ve hızlı olması avantajı, değişkenler arasındaki doğrusal olmayan ilişkileri ve etkileşimleri kendiliğinden yakalayamaması ise sınırlılığıdır.
+
+\section{Rastgele Orman}
+
+Rastgele Orman, \textcite{breiman2001} tarafından önerilen ve çok sayıda karar ağacının tahminlerini birleştiren bir topluluk öğrenmesi yöntemidir. Her ağaç, eğitim verisinden yerine koyarak çekilen bir önyükleme (bootstrap) örneklemi ile eğitilir; ağaçların bölünme noktalarında ayrıca rastgele seçilen bir öznitelik alt kümesi kullanılabilir. Regresyonda modelin tahmini, $B$ ağacın tahminlerinin ortalamasıdır \parencite{hastie2009}:
+\begin{equation}\label{eq:rf}
+  \hat{y}(\mathbf{x}) = \frac{1}{B} \sum_{b=1}^{B} T_b(\mathbf{x}) .
+\end{equation}
+Ağaçların ortalamasının alınması, tek bir karar ağacına göre varyansı azaltır. Yöntem, doğrusal olmayan ilişkileri ve etkileşimleri modelleyebilir. Ancak ağaç tabanlı modeller, yapraklardaki eğitim gözlemlerinin ortalamasını tahmin olarak verdiğinden eğitim kümesinde görülen hedef değer aralığının dışına çıkan tahminler üretemez.
+
+\section{Hedef Değişkenin Logaritmik Dönüşümü}
+
+Fiyat gibi sağa çarpık dağılan değişkenlerde modelin hedefi çoğu zaman logaritmik ölçeğe dönüştürülür. Projede kullanılan dönüşüm ve ters dönüşüm şöyledir:
+\begin{equation}\label{eq:log}
+  z = \log(1 + y), \qquad \hat{y} = \exp(\hat{z}) - 1 .
+\end{equation}
+Bu dönüşüm, modelin göreli (yüzdesel) farklara odaklanmasını sağlar ve çok yüksek fiyatların eğitim üzerindeki baskın etkisini azaltır. Bununla birlikte, logaritmik ölçekte yapılan bir tahminin doğrudan geri dönüştürülmesi, dolar ölçeğindeki koşullu ortalamayı sistematik olarak olduğundan düşük tahmin etme eğilimindedir; bu yanlılık için düzeltme yöntemleri önerilmiştir \parencite{duan1983}.
+
+\section{Değerlendirme Metrikleri}\label{sec:metrikler}
+
+$n$ test gözlemi için gerçek değerler $y_i$, tahminler $\hat{y}_i$ ve gerçek değerlerin ortalaması $\bar{y}$ olmak üzere kullanılan metrikler şunlardır:
+\begin{align}
+  \mathrm{MAE}  &= \frac{1}{n}\sum_{i=1}^{n} \lvert y_i - \hat{y}_i \rvert , \label{eq:mae}\\
+  \mathrm{RMSE} &= \sqrt{\frac{1}{n}\sum_{i=1}^{n} \bigl(y_i - \hat{y}_i\bigr)^2} , \label{eq:rmse}\\
+  R^2           &= 1 - \frac{\sum_{i}(y_i - \hat{y}_i)^2}{\sum_{i}(y_i - \bar{y})^2} . \label{eq:r2}
+\end{align}
+MAE, hataların ortalama büyüklüğünü hedefle aynı birimde verir. RMSE ise hataların karesini aldığı için büyük hataları daha fazla cezalandırır; bu nedenle az sayıdaki çok büyük hataya karşı duyarlıdır \parencite{willmott2005,chai2014}. R\textsuperscript{2}, modelin hedefteki değişimin ne kadarını açıkladığını gösterir; test kümesinde hesaplandığında negatif değer de alabilir. MAE ve RMSE için düşük, R\textsuperscript{2} için yüksek değerler daha iyidir. Ek analizlerde, uç değerlere duyarsız bir özet olarak medyan mutlak hata (MdAE) da raporlanmıştır.
+
+\section{Permütasyon Önemi}
+
+Permütasyon önemi, eğitilmiş bir modelde bir özniteliğin değerleri rastgele karıştırıldığında tahmin hatasının ne kadar arttığını ölçer; bu yaklaşım Rastgele Orman bağlamında \textcite{breiman2001} tarafından tanımlanmıştır. Hatayı çok artıran öznitelikler model için daha önemli kabul edilir. Yöntem, modelden bağımsız uygulanabilmesi ve orijinal (kodlanmamış) sütunlar düzeyinde sonuç vermesi nedeniyle tercih edilmiştir. Ancak birbiriyle ilişkili öznitelikler bulunduğunda, tek bir özniteliğin karıştırılması gerçekçi olmayan veri kombinasyonları oluşturabilir ve önem değerleri yanıltıcı olabilir \parencite{strobl2008}.

@@ -1,0 +1,240 @@
+{
+ "over_1M": [
+  {
+   "index": 229,
+   "brand": "Bugatti",
+   "model": "Veyron 16.4 Grand Sport",
+   "model_year": 2011,
+   "milage": 6330.0,
+   "price": 1950995,
+   "in_test": true
+  },
+  {
+   "index": 693,
+   "brand": "Maserati",
+   "model": "Quattroporte Base",
+   "model_year": 2005,
+   "milage": 32000.0,
+   "price": 2954083,
+   "in_test": true
+  },
+  {
+   "index": 3046,
+   "brand": "Porsche",
+   "model": "Carrera GT Base",
+   "model_year": 2005,
+   "milage": 4400.0,
+   "price": 1599000,
+   "in_test": true
+  }
+ ],
+ "metrics": {
+  "Linear Regression": {
+   "all": {
+    "MAE": 19967.91504241301,
+    "RMSE": 138204.8324111173,
+    "R2": 0.06550995333003351,
+    "MdAE": 6057.666059787318,
+    "n": 802
+   },
+   "excl_over_1M": {
+    "MAE": 12051.822178061966,
+    "RMSE": 29626.498964051836,
+    "R2": 0.6305912440977317,
+    "MdAE": 6011.802997930499,
+    "n": 799
+   },
+   "sse_share_top3": 0.9542188582527897
+  },
+  "Random Forest": {
+   "all": {
+    "MAE": 20352.87820355664,
+    "RMSE": 135231.02207708408,
+    "R2": 0.10529290023707005,
+    "MdAE": 6575.593171859693,
+    "n": 802
+   },
+   "excl_over_1M": {
+    "MAE": 12658.725310349284,
+    "RMSE": 28685.622012559885,
+    "R2": 0.6536820019732954,
+    "MdAE": 6556.553882505716,
+    "n": 799
+   },
+   "sse_share_top3": 0.9551721104660841
+  }
+ },
+ "residuals": {
+  "Linear Regression": {
+   "log_mean": 0.0037710107433915983,
+   "log_median": 0.03298740790773724,
+   "log_std": 0.4637619071421004,
+   "usd_mean": -10250.199652267467,
+   "usd_median": 830.2421822718597,
+   "within_10pct": 0.25561097256857856,
+   "within_25pct": 0.5411471321695761
+  },
+  "Random Forest": {
+   "log_mean": -0.01524001879404478,
+   "log_median": -0.00459299108647393,
+   "log_std": 0.46203265472094057,
+   "usd_mean": -11537.456845731871,
+   "usd_median": -134.0626778564274,
+   "within_10pct": 0.24438902743142144,
+   "within_25pct": 0.5224438902743143
+  }
+ },
+ "perm": {
+  "neg_mean_absolute_error": [
+   {
+    "feature": "milage",
+    "mean": 12038.4360759972,
+    "std": 544.7617348743901
+   },
+   {
+    "feature": "brand",
+    "mean": 6380.941595988696,
+    "std": 515.2735570825375
+   },
+   {
+    "feature": "model_year",
+    "mean": 4017.836984267965,
+    "std": 235.59091951848703
+   },
+   {
+    "feature": "transmission",
+    "mean": 876.7988943790922,
+    "std": 95.3408916958117
+   },
+   {
+    "feature": "model",
+    "mean": 423.3995005713976,
+    "std": 45.963243305613204
+   },
+   {
+    "feature": "fuel_type",
+    "mean": 383.2126217454232,
+    "std": 45.272402201293616
+   },
+   {
+    "feature": "accident",
+    "mean": 34.946569900521354,
+    "std": 27.67338567426064
+   },
+   {
+    "feature": "clean_title",
+    "mean": 0.0,
+    "std": 3.2539071653442656e-12
+   }
+  ],
+  "r2": [
+   {
+    "feature": "milage",
+    "mean": 0.11431131517764163,
+    "std": 0.013740822226430707
+   },
+   {
+    "feature": "brand",
+    "mean": 0.0671477449046546,
+    "std": 0.006600304201474337
+   },
+   {
+    "feature": "transmission",
+    "mean": 0.020163914378373827,
+    "std": 0.0027704508813672824
+   },
+   {
+    "feature": "model_year",
+    "mean": 0.0027381632888011653,
+    "std": 0.005793529602137415
+   },
+   {
+    "feature": "model",
+    "mean": 0.0007908997094693615,
+    "std": 0.0004715510436084473
+   },
+   {
+    "feature": "fuel_type",
+    "mean": 0.0005150270444447824,
+    "std": 0.00011347978074897509
+   },
+   {
+    "feature": "clean_title",
+    "mean": 6.661338147750939e-17,
+    "std": 5.438959822042074e-17
+   },
+   {
+    "feature": "accident",
+    "mean": -0.00047041103581213495,
+    "std": 0.0005481226746260874
+   }
+  ],
+  "neg_log_mae": [
+   {
+    "feature": "milage",
+    "mean": 0.2817472079497011,
+    "std": 0.012596981138848301
+   },
+   {
+    "feature": "model_year",
+    "mean": 0.156222867572036,
+    "std": 0.006560859747320564
+   },
+   {
+    "feature": "brand",
+    "mean": 0.09299424597098302,
+    "std": 0.003908266789537445
+   },
+   {
+    "feature": "transmission",
+    "mean": 0.02018371150127205,
+    "std": 0.0018006404139602628
+   },
+   {
+    "feature": "model",
+    "mean": 0.018206697239064356,
+    "std": 0.002335555203552642
+   },
+   {
+    "feature": "fuel_type",
+    "mean": 0.013234341513103227,
+    "std": 0.0012006335470340153
+   },
+   {
+    "feature": "accident",
+    "mean": 0.0008113888660249147,
+    "std": 0.0006003736868023958
+   },
+   {
+    "feature": "clean_title",
+    "mean": -5.551115123125783e-18,
+    "std": 3.8857805861880476e-17
+   }
+  ]
+ },
+ "imputed_values": {
+  "brand": "BMW",
+  "model": "M3 Base",
+  "fuel_type": "Gasoline",
+  "transmission": "A/T",
+  "accident": "None reported",
+  "clean_title": "Yes"
+ },
+ "ohe_columns": {
+  "brand": 56,
+  "model": 1634,
+  "fuel_type": 6,
+  "transmission": 59,
+  "accident": 2,
+  "clean_title": 1
+ },
+ "n_features_after_pre": 203,
+ "infrequent": {
+  "brand": 11,
+  "model": 1517,
+  "fuel_type": 1,
+  "transmission": 32,
+  "accident": 0,
+  "clean_title": 0
+ }
+}

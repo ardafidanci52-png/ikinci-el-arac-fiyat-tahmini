@@ -1,0 +1,56 @@
+% =====================================================================
+%  6. Tartışma
+% =====================================================================
+\chapter{Tartışma}\label{ch:tartisma}
+
+\section{Metriklerin Yorumlanması}
+
+Özgün sonuçlardaki düşük R\textsuperscript{2} değerleri (\num{0.066} ve \num{0.105}), ilk bakışta modellerin fiyatı neredeyse hiç açıklayamadığı izlenimini vermektedir. Ek analizler bu tablonun büyük ölçüde üç kayıttan kaynaklandığını göstermiştir. RMSE ve R\textsuperscript{2}, kare hatalara dayandığı için tek bir çok büyük hatadan güçlü biçimde etkilenir \parencite{willmott2005,chai2014}. Fiyatı 1~milyon USD'yi aşan üç kaydın üçü de rastgele ayrımda test kümesine düşmüş ve toplam kare hatanın yaklaşık \%95'ini oluşturmuştur. Bu kayıtlar dışarıda bırakıldığında R\textsuperscript{2} değerinin \num{0.63}--\num{0.65} düzeyine çıkması, modellerin tipik ilanlar için fiyat değişiminin önemli bir bölümünü açıklayabildiğini göstermektedir.
+
+Bu sonuç, özgün metriklerin yanlış olduğu anlamına gelmemektedir; özgün değerler belirlenen test kümesi için doğrudur. Ancak tek bir test kümesine ve kare hataya dayalı metriklerin, bu veri setinde birkaç kaydın hangi kümeye düştüğüne çok duyarlı olduğunu göstermektedir. Rastgele ayrım farklı olsaydı ve bu kayıtlar eğitim kümesine düşseydi, test metrikleri belirgin biçimde farklı çıkabilirdi. Bu durum bir sınırlılık olarak \bolref{sec:sinirliliklar} içinde ele alınmıştır.
+
+Modeller hedefin logaritması üzerinde eğitildiği için eğitim süreci göreli hataları en aza indirmeye yöneliktir; değerlendirme ise dolar ölçeğinde yapılmıştır. Logaritmik ölçekte artıkların ortalamasının sıfıra çok yakın olması, buna karşın dolar ölçeğinde ortalama artığın yaklaşık \num{-10000}~USD olması bu ölçek farkını yansıtmaktadır. Logaritmik ölçekte yapılan tahminlerin doğrudan geri dönüştürülmesi ortalama fiyatı düşük tahmin etme eğilimindedir \parencite{duan1983}; ancak bu projede düşük tahminin büyük bölümü, eğitim kümesindeki fiyat aralığının çok üzerindeki uç kayıtlardan kaynaklanmaktadır.
+
+\section{Modellerin Birbirine Yakın Performansı}
+
+Rastgele Orman'ın doğrusal olmayan ilişkileri modelleyebilmesine rağmen Doğrusal Regresyon'dan belirgin biçimde daha iyi sonuç vermemesi dikkat çekicidir. Bunun birkaç olası nedeni vardır:
+
+\begin{itemize}
+  \item \textbf{Logaritmik hedef:} Hedefin logaritması alındığında kilometre, model yılı ve marka ile fiyat arasındaki ilişki yaklaşık doğrusal hâle gelmektedir (\sekref{fig:yil-km}). Bu durumda doğrusal model, ilişkinin önemli bir bölümünü yakalayabilmektedir.
+  \item \textbf{Sınırlı öznitelik bilgisi:} Model adlarının büyük çoğunluğu seyrek kategoride birleştiğinden ve motor bilgisi kullanılmadığından, araçlar arasındaki donanım ve performans farkları modele büyük ölçüde yansımamaktadır. Bu bilgi eksikliği her iki modeli de benzer biçimde etkilemektedir.
+  \item \textbf{Ayarlanmamış hiperparametreler:} Rastgele Orman, her bölünmede tüm öznitelikleri değerlendiren kütüphane varsayılanıyla çalıştırılmıştır; ağaç sayısı ve yaprak büyüklüğü dışında herhangi bir ayar denenmemiştir.
+  \item \textbf{Uç değerler:} Eğitim aralığının dışına tahmin üretemeyen Rastgele Orman, en büyük hataların oluştuğu üç kayıtta yapısal olarak sınırlıdır; Doğrusal Regresyon ise bu kayıtlar için daha da düşük tahminler üretmiştir. Bu kayıtlarda her iki modelin de başarısız olması, aradaki farkın metrik seçimine göre yön değiştirmesine neden olmaktadır.
+\end{itemize}
+
+Sonuç olarak iki model arasındaki farklar küçüktür ve tek bir test kümesinden elde edildiği için bu farkların istatistiksel olarak anlamlı olup olmadığı bu çalışmada test edilmemiştir.
+
+\section{Ön İşleme Kaynaklı Bulgular}
+
+Ek analizler, ön işleme hattındaki bazı tercihlerin modele beklenenden farklı yansıdığını ortaya koymuştur:
+
+\begin{itemize}
+  \item \textbf{Temiz başlık bilgisi:} \kod{clean\_title} sütunu yalnızca \enquote{Yes} ve boş değerlerden oluştuğu için en sık değerle doldurma sonrasında sabit hâle gelmekte ve modele hiçbir bilgi katmamaktadır. Boş değerin kendisi bilgi taşıyor olabileceğinden, eksik değerin ayrı bir kategori olarak tutulması daha uygun olabilirdi.
+  \item \textbf{Elektrikli araçlar:} Yakıt türü eksik olan kayıtların büyük çoğunluğu elektrikli araçlardır; ancak en sık değerle doldurma bu araçları \enquote{Gasoline} olarak etiketlemektedir. Bu, modele hatalı bir bilgi verilmesi anlamına gelmektedir.
+  \item \textbf{Kaza geçmişi:} Kaza bilgisi eksik olan kayıtlar \enquote{None reported} olarak doldurulmuştur. Permütasyon önemine göre bu öznitelik Rastgele Orman modeline kayda değer katkı sağlamamaktadır.
+  \item \textbf{Seyrek kategoriler:} \kod{min\_frequency=5} ayarı, çok sayıda kategoriye sahip \kod{model} sütununu kontrol altında tutmakta, ancak model adlarının yaklaşık \%93'ünü tek bir kategoride birleştirmektedir.
+\end{itemize}
+
+\section{Güçlü Yönler}
+
+\begin{itemize}
+  \item Ön işleme adımlarının tamamı tek bir hat içinde tanımlanmış ve yalnızca eğitim verisiyle öğrenilmiştir; bu sayede bilgi sızıntısı önlenmiştir.
+  \item Sabit rastgelelik tohumu kullanıldığı için sonuçlar yeniden üretilebilmiştir; özgün metrikler bağımsız bir ortamda çok küçük farklarla elde edilmiştir.
+  \item Sağa çarpık hedef için logaritmik dönüşüm uygulanmış ve negatif tahminler engellenmiştir.
+  \item Modeller tek bir metrik yerine birbirini tamamlayan üç metrikle değerlendirilmiştir.
+\end{itemize}
+
+\section{Sınırlılıklar}\label{sec:sinirliliklar}
+
+\begin{itemize}
+  \item Değerlendirme tek bir rastgele eğitim--test ayrımına dayanmaktadır; çapraz doğrulama yapılmadığından sonuçların ayrıma ne kadar duyarlı olduğu ölçülmemiştir.
+  \item Uç değerler için bir inceleme veya işlem adımı uygulanmamıştır; olası hatalı kayıtlar (ör. 2005 Maserati) veri setinde kalmıştır.
+  \item Hiperparametre ayarı yapılmamış, yalnızca iki yöntem karşılaştırılmıştır.
+  \item \kod{engine}, \kod{ext\_col} ve \kod{int\_col} sütunları kullanılmamış; serbest metin alanlarından öznitelik türetilmemiştir.
+  \item Fiyatlar ilan fiyatıdır ve yalnızca ABD pazarını temsil etmektedir; gerçek satış fiyatları ve diğer pazarlar için genellenemez.
+  \item Permütasyon önemi, ilişkili öznitelikler bulunduğunda önemi olduğundan farklı gösterebilir \parencite{strobl2008}.
+\end{itemize}

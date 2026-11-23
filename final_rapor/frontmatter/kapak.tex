@@ -1,0 +1,47 @@
+% =====================================================================
+%  Kapak sayfasi (metin tabanli universite basligi; logo kullanilmamistir)
+% =====================================================================
+\begin{titlepage}
+\newgeometry{top=2.6cm,bottom=2.4cm,left=2.7cm,right=2.5cm}
+\sffamily
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.north west) rectangle ([yshift=-0.55cm]current page.north east);
+  \fill[accent] ([yshift=-0.55cm]current page.north west) rectangle ([yshift=-0.65cm]current page.north east);
+\end{tikzpicture}
+
+\begin{center}
+  {\Large\bfseries\color{navy}\textls[90]{MARMARA ÜNİVERSİTESİ}\par}
+  \vspace{4pt}
+  {\large\color{navy}Teknik Bilimler Meslek Yüksekokulu\par}
+  \vspace{2pt}
+  {\normalsize\color{textgray}Bilgisayar Programcılığı\par}
+\end{center}
+
+\vspace{3.2cm}
+
+{\color{accent}\rule{2.2cm}{2.2pt}}\par
+\vspace{14pt}
+{\fontsize{30}{36}\selectfont\bfseries\color{navy}İkinci El Araç\\[2pt] Fiyat Tahmin Sistemi\par}
+\vspace{12pt}
+{\Large\color{accent}Doğrusal Regresyon ve Rastgele Orman\\[1pt] Modellerinin Karşılaştırılması\par}
+\vspace{18pt}
+{\large\color{textgray}Final Proje Raporu\par}
+
+\vfill
+
+{\color{rulegray}\rule{\linewidth}{0.5pt}}\par
+\vspace{10pt}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabularx}{\linewidth}{@{}>{\color{textgray}\small}p{3.6cm}L@{}}
+  Ders              & Yazılım Temellerine Giriş \\
+  Öğretim Elemanı   & Sezen BAL \\
+  Hazırlayanlar     & Arda FİDANCI \hfill {\small\eksik{Öğrenci no}}\\
+                    & Görkem YILMAZ \hfill {\small\eksik{Öğrenci no}}\\
+                    & Burak Kerem ÇAKUBAY \hfill {\small\eksik{Öğrenci no}}\\
+  Akademik Dönem    & \eksik{Akademik dönem} \\
+  Teslim Tarihi     & \eksik{Teslim tarihi} \\
+\end{tabularx}
+\vspace{6pt}
+{\color{rulegray}\rule{\linewidth}{0.5pt}}
+\restoregeometry
+\end{titlepage}

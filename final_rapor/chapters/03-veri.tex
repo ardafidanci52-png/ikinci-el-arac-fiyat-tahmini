@@ -1,0 +1,116 @@
+% =====================================================================
+%  3. Veri Seti
+% =====================================================================
+\chapter{Veri Seti}\label{ch:veri}
+
+\section{Kaynak, Lisans ve Biçim}
+
+Projede Taeef Najib tarafından Kaggle platformunda yayımlanan \enquote{Used Car Price Prediction Dataset} kullanılmıştır \parencite{najib_dataset}. Veri seti, ABD merkezli Cars.com sitesindeki araç ilanlarından derlenmiştir ve Creative Commons Atıf 4.0 Uluslararası (CC~BY~4.0) lisansı ile paylaşılmaktadır; bu lisans, veri sahibine ve kaynağa atıf yapılması koşuluyla kullanıma izin verir. Veriye 07.11.2026 tarihinde erişilmiştir. Dosya CSV biçimindedir (\kod{used\_cars.csv}) ve Python'un Pandas kütüphanesi ile okunmuştur. Veri gerçek ilanlardan oluşmaktadır; yapay olarak üretilmiş değildir.
+
+\section{Değişkenler}
+
+Veri seti 4.009 satır ve 12 sütundan oluşmaktadır. Her satır bir araç ilanını temsil eder ve hedef değişken \kod{price} sütunudur. Veri setinde tekrarlanan satır bulunmamaktadır. Ham CSV dosyasında \kod{model\_year} dışındaki tüm sütunlar metin olarak okunmaktadır. Değişkenler ve modelde kullanılıp kullanılmadıkları \tabref{tab:degiskenler} içinde verilmiştir.
+
+\begin{table}[htbp]
+\centering
+\caption{Veri setindeki değişkenler.}\label{tab:degiskenler}
+\small
+\begin{tabularx}{\linewidth}{@{}l L r c@{}}
+\toprule
+\thead{Sütun} & \thead{Açıklama} & \thead{Farklı değer} & \thead{Modelde} \\
+\midrule
+\kod{brand}        & Araç markası                              & 57    & Evet \\
+\kod{model}        & Araç modeli (donanım adı dahil)           & 1.898 & Evet \\
+\kod{model\_year}  & Üretim yılı (1974--2024)                  & --    & Evet \\
+\kod{milage}       & Kullanım miktarı (mil; ör. \enquote{51,000 mi.}) & --    & Evet \\
+\kod{fuel\_type}   & Yakıt türü                                & 6     & Evet \\
+\kod{engine}       & Motor bilgisi (serbest metin)             & 1.145 & Hayır \\
+\kod{transmission} & Şanzıman türü (serbest metin)             & 61    & Evet \\
+\kod{ext\_col}     & Dış renk                                  & 318   & Hayır \\
+\kod{int\_col}     & İç renk                                   & 155   & Hayır \\
+\kod{accident}     & Kaza veya hasar kaydı                     & 2     & Evet \\
+\kod{clean\_title} & Temiz başlık (\textit{clean title}) bilgisi & 1   & Evet \\
+\kod{price}        & İlan fiyatı (USD; ör. \enquote{\$10,300}) & --    & Hedef \\
+\bottomrule
+\end{tabularx}
+\tablenote{Farklı değer sayıları, \bolref{sec:temizleme} içinde açıklanan temizlik sonrasında eksik değerler hariç tutularak hesaplanmıştır. Sütun adındaki \kod{milage} yazımı veri setindeki özgün biçimdir.}
+\end{table}
+
+\section{Tanımlayıcı İstatistikler}
+
+Sayısal değişkenlere ait özet istatistikler \tabref{tab:ozet} içinde verilmiştir. Veri setinde 57 farklı marka bulunmaktadır; en sık görülen markalar Ford (386), BMW (375), Mercedes-Benz (315), Chevrolet (292) ve Porsche (201) şeklindedir.
+
+\begin{table}[htbp]
+\centering
+\caption{Sayısal değişkenlerin özet istatistikleri (temizlik sonrası, $n = 4.009$).}\label{tab:ozet}
+\small
+\begin{tabular}{@{}l S[table-format=4.2,group-digits=none] S[table-format=6.2] S[table-format=7.2]@{}}
+\toprule
+\thead{İstatistik} & {\thead{model\_year}} & {\thead{milage (mil)}} & {\thead{price (USD)}} \\
+\midrule
+Ortalama          & 2015.52 & 64717.55  & 44553.19 \\
+Standart sapma    & 6.10    & 52296.60  & 78710.64 \\
+En küçük          & 1974.00 & 100.00    & 2000.00 \\
+1. çeyrek (\%25)  & 2012.00 & 23044.00  & 17200.00 \\
+Medyan (\%50)     & 2017.00 & 52775.00  & 31000.00 \\
+3. çeyrek (\%75)  & 2020.00 & 94100.00  & 49990.00 \\
+En büyük          & 2024.00 & 405000.00 & 2954083.00 \\
+\bottomrule
+\end{tabular}
+\tablenote{Değerler notebook çıktısıyla aynıdır.}
+\end{table}
+
+Fiyat dağılımı belirgin biçimde sağa çarpıktır: ortalama fiyat (\num{44553.19}~USD) medyan fiyatın (\num{31000}~USD) oldukça üzerindedir. Notebook'taki doğrusal eksenli histogramda kayıtların neredeyse tamamı tek bir sütunda toplandığından dağılım, bu raporda logaritmik eksenle yeniden çizilmiştir (\sekref{fig:fiyat}). Fiyatı \num{500000}~USD'yi aşan 8 kayıt, 1~milyon USD'yi aşan ise 3 kayıt bulunmaktadır.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fiyat_dagilimi.pdf}
+\caption{İlan fiyatlarının dağılımı (logaritmik eksen). Kesikli çizgi medyanı, oklar fiyatı 1 milyon USD'yi aşan üç kaydı göstermektedir.}\label{fig:fiyat}
+\end{figure}
+
+\sekref{fig:yil-km} model yılı ve kilometre ile fiyat arasındaki ilişkiyi göstermektedir. Daha yeni araçların ve daha az kullanılmış araçların fiyatları genel olarak daha yüksektir; logaritmik eksende bu ilişkiler yaklaşık doğrusal bir eğilim göstermektedir. Bununla birlikte, aynı yıl ve kilometre düzeyinde fiyatlar geniş bir aralığa yayılmaktadır; bu dağılım marka ve model gibi diğer özelliklerin etkisini yansıtmaktadır.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{yil_km_fiyat.pdf}
+\caption{Model yılı (sol) ve kilometre (sağ) ile ilan fiyatı arasındaki ilişki (fiyat ekseni logaritmik).}\label{fig:yil-km}
+\end{figure}
+
+\section{Veri Kalitesi}\label{sec:veri-kalitesi}
+
+\subsection{Eksik Değerler}
+
+Ham CSV dosyasında yalnızca \kod{fuel\_type} (170), \kod{accident} (113) ve \kod{clean\_title} (596) sütunlarında boş hücre bulunmaktadır. Ancak bazı sütunlarda eksik bilgi boş hücre yerine \enquote{–} gibi gösterimlerle kodlanmıştır. Temizlik adımında bu gösterimler de eksik değer olarak işaretlendiğinde eksik değer sayıları \sekref{fig:eksik} içindeki gibi olmaktadır.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{eksik_degerler.pdf}
+\caption{Temizlik sonrasında sütunlara göre eksik değer sayıları. Koyu bölüm CSV'deki boş hücreleri, açık bölüm temizlik sırasında eksik olarak işaretlenen gösterimleri göstermektedir.}\label{fig:eksik}
+\end{figure}
+
+\subsection{Dikkat Çeken Veri Özellikleri}\label{sec:veri-ozellikleri}
+
+Veri seti incelendiğinde modelleme sonuçlarını doğrudan etkileyen bazı özellikler belirlenmiştir. Bunlardan ilki notebook'ta da tespit edilmiştir; diğerleri final raporu hazırlanırken yapılan inceleme sonucunda ortaya çıkmıştır.
+
+\begin{itemize}
+  \item \textbf{Uç fiyatlar.} Fiyatı 1~milyon USD'yi aşan üç kayıt bulunmaktadır (\tabref{tab:uc-kayitlar}). 2005 model bir Maserati Quattroporte için girilen \num{2954083}~USD değeri, benzer araçların fiyat düzeyiyle karşılaştırıldığında olası bir veri giriş hatası izlenimi vermektedir; ancak bu durum kaynağından doğrulanamamıştır ve kayıt veri setinde tutulmuştur.
+  \item \textbf{\kod{clean\_title} sütunu.} Bu sütun yalnızca \enquote{Yes} değerini veya boş hücre içermektedir. \enquote{No} değeri hiç bulunmadığından, eksik değerler en sık değerle doldurulduğunda sütun tamamen sabit hâle gelmektedir.
+  \item \textbf{Yakıt türü eksik olan araçlar.} Temizlik sonrası \kod{fuel\_type} değeri eksik olan 215 kaydın 166'sının (\%77) \kod{engine} sütununda \enquote{Electric} veya \enquote{Battery} ifadesi geçmektedir; yani bu kayıtların çoğu elektrikli araçlardır. Veri setinde ayrı bir \enquote{Electric} yakıt kategorisi bulunmamaktadır.
+  \item \textbf{Serbest metin alanları.} \kod{transmission} sütununda aynı şanzıman türü farklı biçimlerde yazılmıştır (ör. \enquote{A/T}, \enquote{Automatic}, \enquote{8-Speed A/T}). \kod{engine} sütunu beygir gücü ve motor hacmi gibi bilgileri yapılandırılmamış metin olarak içermektedir.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Fiyatı 1 milyon USD'yi aşan kayıtlar.}\label{tab:uc-kayitlar}
+\small
+\begin{tabular}{@{}l l c S[table-format=5.0] S[table-format=7.0]@{}}
+\toprule
+\thead{Marka} & \thead{Model} & \thead{Yıl} & {\thead{Kilometre (mil)}} & {\thead{Fiyat (USD)}} \\
+\midrule
+Maserati & Quattroporte Base        & 2005 & 32000 & 2954083 \\
+Bugatti  & Veyron 16.4 Grand Sport  & 2011 & 6330  & 1950995 \\
+Porsche  & Carrera GT Base          & 2005 & 4400  & 1599000 \\
+\bottomrule
+\end{tabular}
+\tablenote{Üç kaydın üçü de rastgele eğitim--test ayrımında test kümesine düşmüştür (\bolref{sec:uc-deger}).}
+\end{table}

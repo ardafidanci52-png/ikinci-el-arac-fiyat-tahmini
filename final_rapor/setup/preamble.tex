@@ -1,0 +1,56 @@
+% =====================================================================
+%  preamble.tex  -  paketler (derleyici: pdfLaTeX + biber)
+% =====================================================================
+
+% --- Dil ve kodlama ---------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+% shorthands=off: Turkce babel'in etkin "=" kisayolu TikZ/keyval ile cakisir.
+\usepackage[shorthands=off,english,turkish]{babel}
+\usepackage{csquotes}
+
+% --- Matematik ve yazi tipleri ----------------------------------------
+\usepackage{amsmath}               % amssymb yuklenmez: libertinust1math kendi sembollerini saglar
+\usepackage{libertinus}            % govde: Libertinus Serif (+ matematik)
+\usepackage{sourcesanspro}         % basliklar/aciklamalar: Source Sans Pro (\sffamily)
+\usepackage[varqu,scaled=0.88]{zi4}% kod: Inconsolata (\ttfamily)
+\usepackage[protrusion=true,expansion=true,tracking=true]{microtype}
+
+% --- Sayfa duzeni -----------------------------------------------------
+\usepackage[a4paper,top=2.8cm,bottom=2.8cm,left=2.7cm,right=2.5cm,
+            headheight=15pt,headsep=0.8cm,footskip=1.2cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.12}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em plus 0.15em minus 0.1em}
+
+% --- Renk, grafik, tablo ----------------------------------------------
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{siunitx}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+% --- Basliklar, ust/alt bilgi, kod ------------------------------------
+\usepackage{titlesec}
+\usepackage{titletoc}
+\usepackage{fancyhdr}
+\usepackage{listings}
+
+% --- Kaynakca ---------------------------------------------------------
+\usepackage[backend=biber,style=authoryear,maxcitenames=2,mincitenames=1,
+            maxbibnames=99,giveninits=true,uniquename=false,uniquelist=false,
+            dashed=false,doi=true,url=true,isbn=false,eprint=false]{biblatex}
+\addbibresource{references.bib}
+
+% --- Baglantilar (en son) ---------------------------------------------
+\usepackage{xurl}
+\usepackage[pdfencoding=auto,psdextra]{hyperref}
+\usepackage{bookmark}

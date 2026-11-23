@@ -1,0 +1,25 @@
+% =====================================================================
+%  7. Sonuç ve Gelecek Çalışmalar
+% =====================================================================
+\chapter{Sonuç ve Gelecek Çalışmalar}\label{ch:sonuc}
+
+\section{Sonuç}
+
+Bu projede, 4.009 ikinci el araç ilanından oluşan açık bir veri seti kullanılarak ilan fiyatı tahmini için uçtan uca bir makine öğrenmesi iş akışı geliştirilmiştir. Metin biçimindeki fiyat ve kilometre alanları sayısallaştırılmış, sekiz öznitelik seçilmiş ve bilgi sızıntısını önleyen bir ön işleme hattı kurulmuştur. Doğrusal Regresyon ve Rastgele Orman modelleri, logaritmik dönüşüm uygulanmış hedef üzerinde aynı veriyle eğitilip aynı test kümesinde değerlendirilmiştir.
+
+Özgün sonuçlara göre Doğrusal Regresyon MAE bakımından (\num{19967.905}~USD), Rastgele Orman ise RMSE (\num{135226.566}~USD) ve R\textsuperscript{2} (\num{0.105}) bakımından daha iyi performans göstermiştir. İki model arasındaki farklar küçüktür ve hangi modelin daha iyi olduğu seçilen metriğe bağlıdır.
+
+Final raporu için yapılan ek analizler, düşük R\textsuperscript{2} değerlerinin başlıca nedeninin test kümesine düşen ve fiyatı 1~milyon USD'yi aşan üç kayıt olduğunu göstermiştir. Bu kayıtlar değerlendirmeden çıkarıldığında R\textsuperscript{2} değeri \num{0.631} (LR) ve \num{0.654} (RF) olmaktadır. Kilometre, model yılı ve marka en etkili öznitelikler olarak bulunmuş; \kod{clean\_title} özniteliğinin modele katkı sağlamadığı ve elektrikli araçların yakıt türünün hatalı doldurulduğu belirlenmiştir. Bu bulgular, modelin performansını artırmak için öncelikle veri hazırlama adımlarının geliştirilmesi gerektiğini göstermektedir.
+
+\section{Gelecek Çalışmalar}
+
+Bu çalışmanın bulgularına dayanarak aşağıdaki geliştirmeler önerilmektedir:
+
+\begin{itemize}
+  \item \textbf{Daha güvenilir değerlendirme:} Tek bir ayrım yerine tekrarlı $k$-katlı çapraz doğrulama kullanılması ve metriklerin ortalama ile değişkenlikleriyle raporlanması.
+  \item \textbf{Uç değerlerin incelenmesi:} 1~milyon USD üzerindeki kayıtların kaynağından kontrol edilmesi; hatalı olduğu doğrulanan kayıtların düzeltilmesi veya çıkarılması, gerçek olanlar için ise ayrı bir değerlendirme yapılması.
+  \item \textbf{Eksik değerlerin anlamlı işlenmesi:} Elektrikli araçlar için ayrı bir yakıt kategorisi oluşturulması; \kod{clean\_title} ve \kod{accident} sütunlarında eksik değerin ayrı bir kategori olarak tutulması.
+  \item \textbf{Öznitelik mühendisliği:} \kod{engine} sütunundan beygir gücü, motor hacmi ve silindir sayısı gibi sayısal özniteliklerin çıkarılması; \kod{transmission} değerlerinin standart kategorilere dönüştürülmesi; araç yaşı gibi türetilmiş özniteliklerin eklenmesi.
+  \item \textbf{Model geliştirme:} Rastgele Orman hiperparametrelerinin çapraz doğrulama ile ayarlanması ve gradyan artırma gibi farklı yöntemlerin de karşılaştırmaya eklenmesi.
+  \item \textbf{Geri dönüşüm düzeltmesi:} Logaritmik ölçekten dolar ölçeğine dönüşümde oluşan yanlılığın azaltılması için düzeltme yöntemlerinin denenmesi \parencite{duan1983}.
+\end{itemize}

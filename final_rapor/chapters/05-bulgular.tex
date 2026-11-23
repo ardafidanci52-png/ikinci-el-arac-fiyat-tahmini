@@ -1,0 +1,151 @@
+% =====================================================================
+%  5. Bulgular
+% =====================================================================
+\chapter{Bulgular}\label{ch:bulgular}
+
+\section{Özgün Proje Sonuçları}\label{sec:ozgun-sonuclar}
+
+İki modelin test kümesindeki (802 kayıt) performansı \tabref{tab:ana-sonuclar} içinde verilmiştir. Değerler, Google Colab notebook'undaki sonuç tablosundan değiştirilmeden alınmıştır.
+
+\begin{table}[htbp]
+\centering
+\caption{Modellerin test kümesindeki performansı (özgün notebook çıktısı).}\label{tab:ana-sonuclar}
+\small
+\begin{tabular}{@{}l r r r@{}}
+\toprule
+\thead{Model} & \thead{MAE (USD)} & \thead{RMSE (USD)} & \thead{R\textsuperscript{2}} \\
+\midrule
+Doğrusal Regresyon & \textbf{\num{19967.905}} & \num{138204.826}          & \num{0.066} \\
+Rastgele Orman     & \num{20349.449}          & \textbf{\num{135226.566}} & \textbf{\num{0.105}} \\
+\bottomrule
+\end{tabular}
+\tablenote{Kalın değerler ilgili metrikte daha iyi olan modeli göstermektedir. MAE ve RMSE için düşük, R\textsuperscript{2} için yüksek değer daha iyidir.}
+\end{table}
+
+Doğrusal Regresyon, MAE bakımından Rastgele Orman'dan yaklaşık \num{382}~USD daha düşük hata vermiştir. Rastgele Orman ise RMSE bakımından yaklaşık \num{2978}~USD daha düşük hata ve daha yüksek R\textsuperscript{2} değeri elde etmiştir. Dolayısıyla \enquote{daha iyi model} sorusunun yanıtı seçilen metriğe bağlıdır; notebook, MAE'ye göre sıralama yaptığı için Doğrusal Regresyon'u en iyi model olarak işaretlemektedir.
+
+Her iki modelin R\textsuperscript{2} değeri de düşüktür: modeller, test kümesindeki fiyat değişiminin yalnızca yaklaşık \%7 ile \%11'ini açıklamaktadır. RMSE değerlerinin (yaklaşık \num{135000}--\num{138000}~USD) MAE değerlerinin (yaklaşık \num{20000}~USD) altı katından fazla olması, hataların az sayıda çok büyük hatada yoğunlaştığına işaret etmektedir. Bu gözlem, aşağıdaki ek analizlerin çıkış noktasını oluşturmuştur.
+
+\section{Final Raporu İçin Yapılan Ek Analizler}\label{sec:ek-analizler}
+
+\begin{bilgikutusu}[Bu bölüm özgün notebook'un parçası değildir]
+Bu bölümdeki tüm sonuçlar, \bolref{sec:ek-yontem} içinde açıklandığı şekilde özgün kodun aynı veri ve ayarlarla yeniden çalıştırılmasıyla final raporu için üretilmiştir. Yeniden çalıştırmadaki metrikler, kütüphane sürümü farkları nedeniyle özgün değerlerden çok küçük ölçüde farklıdır (\tabref{tab:yeniden-uretim}).
+\end{bilgikutusu}
+
+\subsection{Yeniden Üretilebilirlik}
+
+Özgün kod aynı veri ve aynı rastgelelik tohumuyla yeniden çalıştırıldığında eğitim ve test kümeleri birebir aynı elde edilmiştir. Doğrusal Regresyon metrikleri bir sentten küçük farkla, Rastgele Orman metrikleri ise \%0,02'nin altında bir farkla yeniden üretilmiştir (\tabref{tab:yeniden-uretim}). Rastgele Orman'daki küçük fark, rastgeleliğe dayalı ağaç oluşturma sürecinin kütüphane sürümleri arasında birebir aynı olmamasıyla açıklanabilir. Bu fark, modellerin sıralamasını ve raporun hiçbir sonucunu değiştirmemektedir.
+
+\begin{table}[htbp]
+\centering
+\caption{\ekanaliz Özgün notebook metrikleri ile yeniden çalıştırma metriklerinin karşılaştırılması.}\label{tab:yeniden-uretim}
+\small
+\begin{tabular}{@{}l l S[table-format=5.3] S[table-format=6.3] S[table-format=1.4]@{}}
+\toprule
+\thead{Model} & \thead{Kaynak} & {\thead{MAE (USD)}} & {\thead{RMSE (USD)}} & {\thead{R\textsuperscript{2}}} \\
+\midrule
+Doğrusal Regresyon & Notebook (Colab)  & 19967.905 & 138204.826 & 0.066 \\
+                   & Yeniden çalıştırma & 19967.915 & 138204.832 & 0.0655 \\
+\addlinespace
+Rastgele Orman     & Notebook (Colab)  & 20349.449 & 135226.566 & 0.105 \\
+                   & Yeniden çalıştırma & 20352.878 & 135231.022 & 0.1053 \\
+\bottomrule
+\end{tabular}
+\tablenote{Notebook R\textsuperscript{2} değerlerini üç ondalık basamakla vermektedir.}
+\end{table}
+
+\subsection{Gerçek ve Tahmin Edilen Fiyatlar}
+
+Notebook yalnızca MAE'ye göre en iyi modelin (Doğrusal Regresyon) gerçek--tahmin grafiğini doğrusal eksenlerde çizmektedir. Bu eksenlerde üç uç kayıt grafiğin ölçeğini belirlediğinden diğer 799 kaydın neredeyse tamamı başlangıç noktasının çevresinde üst üste binmektedir. \sekref{fig:gercek-tahmin} her iki modeli logaritmik eksenlerde göstermektedir.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{gercek_tahmin.pdf}
+\caption{\ekanaliz Test kümesinde gerçek ve tahmin edilen fiyatlar (logaritmik eksenler). Kesikli çizgi kusursuz tahmini, içi boş daireler fiyatı 1 milyon USD'yi aşan üç kaydı göstermektedir.}\label{fig:gercek-tahmin}
+\end{figure}
+
+Kayıtların büyük çoğunluğu her iki modelde de kusursuz tahmin çizgisinin çevresinde, benzer genişlikte bir bant içinde yer almaktadır. Belirgin sapma, fiyatı 1~milyon USD'yi aşan üç kayıtta görülmektedir: bu kayıtlar için Doğrusal Regresyon \num{24393}--\num{51921}~USD, Rastgele Orman ise \num{30757}--\num{138550}~USD aralığında tahmin üretmiştir (\tabref{tab:uc-tahmin}). Eğitim kümesindeki en yüksek fiyat \num{749950}~USD olduğundan, eğitim aralığının dışına çıkamayan Rastgele Orman'ın bu kayıtları doğru tahmin etmesi zaten mümkün değildir.
+
+\begin{table}[htbp]
+\centering
+\caption{\ekanaliz Fiyatı 1 milyon USD'yi aşan üç test kaydı için tahminler (USD).}\label{tab:uc-tahmin}
+\small
+\begin{tabular}{@{}l S[table-format=7.0] S[table-format=5.0] S[table-format=6.0]@{}}
+\toprule
+\thead{Kayıt} & {\thead{Gerçek fiyat}} & {\thead{LR tahmini}} & {\thead{RF tahmini}} \\
+\midrule
+2005 Maserati Quattroporte Base       & 2954083 & 24393 & 30757 \\
+2011 Bugatti Veyron 16.4 Grand Sport  & 1950995 & 42903 & 126084 \\
+2005 Porsche Carrera GT Base          & 1599000 & 51921 & 138550 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Uç Değerlerin Metriklere Etkisi}\label{sec:uc-deger}
+
+Üç uç kayıt, Doğrusal Regresyon'da toplam kare hatanın \%95,4'ünü, Rastgele Orman'da ise \%95,5'ini oluşturmaktadır. Bu kayıtlar değerlendirmeden çıkarıldığında (modeller yeniden eğitilmeden) metrikler \tabref{tab:duyarlilik} içindeki gibi değişmektedir.
+
+\begin{table}[htbp]
+\centering
+\caption{\ekanaliz Test metriklerinin fiyatı 1 milyon USD'yi aşan üç kayıt dahil ve hariç hesaplanması.}\label{tab:duyarlilik}
+\small
+\begin{tabular}{@{}l l r r r r r@{}}
+\toprule
+\thead{Model} & \thead{Test kümesi} & \thead{$n$} & \thead{MAE} & \thead{RMSE} & \thead{R\textsuperscript{2}} & \thead{MdAE} \\
+\midrule
+Doğrusal Regresyon & Tümü              & 802 & \num{19968} & \num{138205} & \num{0.066} & \num{6058} \\
+                   & Uç kayıtlar hariç & 799 & \textbf{\num{12052}} & \num{29626} & \num{0.631} & \textbf{\num{6012}} \\
+\addlinespace
+Rastgele Orman     & Tümü              & 802 & \num{20353} & \num{135231} & \num{0.105} & \num{6576} \\
+                   & Uç kayıtlar hariç & 799 & \num{12659} & \textbf{\num{28686}} & \textbf{\num{0.654}} & \num{6557} \\
+\bottomrule
+\end{tabular}
+\tablenote{MAE, RMSE ve MdAE değerleri USD cinsindendir. Kalın değerler, uç kayıtlar hariç tutulduğunda ilgili metrikte daha iyi olan modeli göstermektedir.}
+\end{table}
+
+Uç kayıtlar hariç tutulduğunda RMSE yaklaşık beşte birine düşmekte, R\textsuperscript{2} ise Doğrusal Regresyon için \num{0.631}, Rastgele Orman için \num{0.654} değerine yükselmektedir. Modellerin göreli sıralaması değişmemektedir: Doğrusal Regresyon MAE ve MdAE bakımından, Rastgele Orman RMSE ve R\textsuperscript{2} bakımından daha iyidir. Medyan mutlak hata, uç kayıtlardan neredeyse hiç etkilenmemekte ve her iki modelde yaklaşık \num{6000}--\num{6600}~USD düzeyinde kalmaktadır.
+
+\subsection{Artık Dağılımı}
+
+\sekref{fig:artik} modellerin eğitildiği logaritmik ölçekteki artıkları göstermektedir. Her iki modelde de artıklar sıfır çevresinde yaklaşık simetrik dağılmaktadır: ortalama artık Doğrusal Regresyon için \num{0.004}, Rastgele Orman için \num{-0.015}; standart sapma ise sırasıyla \num{0.464} ve \num{0.462} log birimidir. Tahminlerin gerçek fiyata \%10 yakınlıkta olduğu kayıtların oranı \%25,6 (LR) ve \%24,4 (RF), \%25 yakınlıkta olduğu kayıtların oranı ise \%54,1 (LR) ve \%52,2 (RF) olarak bulunmuştur.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{artik_dagilimi.pdf}
+\caption{\ekanaliz Test kümesinde logaritmik ölçekte artıkların dağılımı. Okunabilirlik için $\pm 2{,}5$ dışındaki değerler eksenin kenarına toplanmıştır.}\label{fig:artik}
+\end{figure}
+
+Dolar ölçeğinde ise ortalama artık Doğrusal Regresyon için \num{-10250}~USD, Rastgele Orman için \num{-11537}~USD'dir; yani modeller ortalamada fiyatı olduğundan düşük tahmin etmektedir. Medyan artık ise yalnızca \num{830}~USD (LR) ve \num{-134}~USD (RF) düzeyindedir. Ortalama ile medyan arasındaki bu fark, düşük tahminin tipik kayıtlardan değil, başta üç uç kayıt olmak üzere yüksek fiyatlı az sayıdaki kayıttan kaynaklandığını göstermektedir.
+
+\subsection{Rastgele Orman İçin Permütasyon Önemi}
+
+\sekref{fig:permutasyon} ve \tabref{tab:permutasyon}, Rastgele Orman modelinde her özniteliğin karıştırılmasıyla hatada oluşan ortalama artışı göstermektedir. Logaritmik ölçekte en etkili öznitelikler sırasıyla kilometre, model yılı ve markadır; şanzıman, model ve yakıt türünün katkısı küçüktür. Kaza geçmişinin etkisi sıfıra çok yakın, temiz başlık bilgisinin etkisi ise tam olarak sıfırdır.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{permutasyon_onemi.pdf}
+\caption{\ekanaliz Rastgele Orman modelinde permütasyon önemi (test kümesi, logaritmik ölçekte MAE artışı, 10 tekrar). Hata çubukları tekrarlar arasındaki standart sapmayı göstermektedir.}\label{fig:permutasyon}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{\ekanaliz Rastgele Orman permütasyon önemi: iki farklı hata ölçüsüne göre ortalama artış (10 tekrar).}\label{tab:permutasyon}
+\small
+\begin{tabular}{@{}l S[table-format=1.3] S[table-format=5.0]@{}}
+\toprule
+\thead{Öznitelik} & {\thead{Log ölçekte MAE artışı}} & {\thead{USD ölçeğinde MAE artışı}} \\
+\midrule
+\kod{milage}       & 0.282 & 12038 \\
+\kod{model\_year}  & 0.156 & 4018 \\
+\kod{brand}        & 0.093 & 6381 \\
+\kod{transmission} & 0.020 & 877 \\
+\kod{model}        & 0.018 & 423 \\
+\kod{fuel\_type}   & 0.013 & 383 \\
+\kod{accident}     & 0.001 & 35 \\
+\kod{clean\_title} & 0.000 & 0 \\
+\bottomrule
+\end{tabular}
+\tablenote{Satırlar logaritmik ölçekteki öneme göre sıralanmıştır. USD ölçeğinde marka, model yılından daha önemli görünmektedir; bu ölçek yüksek fiyatlı kayıtların hatalarından daha fazla etkilenir.}
+\end{table}
+
+\kod{clean\_title} özniteliğinin önemi, \bolref{sec:veri-ozellikleri} içinde açıklanan nedenle sıfırdır: eksik değer doldurma sonrasında bu sütun tüm kayıtlarda \enquote{Yes} değerini almakta ve karıştırılması tahminleri değiştirmemektedir. \kod{model} özniteliğinin düşük önemi ise model adlarının büyük çoğunluğunun tek bir seyrek kategoride birleşmesiyle uyumludur. Kilometre ile model yılı birbiriyle ilişkili olduğundan, bu iki özniteliğin önem değerleri ilişkili öznitelikler için bilinen sınırlılıklar göz önünde bulundurularak yorumlanmalıdır \parencite{strobl2008}.

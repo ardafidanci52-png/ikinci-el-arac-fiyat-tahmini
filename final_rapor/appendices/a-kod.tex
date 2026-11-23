@@ -1,0 +1,34 @@
+% =====================================================================
+%  Ek A. Seçilmiş Kaynak Kod
+% =====================================================================
+\chapter{Seçilmiş Kaynak Kod}\label{app:kod}
+
+Bu ekteki kodlar, proje notebook'undan (\kod{Proje\_Tam\_Surum\_A\_F.ipynb}) \emph{değiştirilmeden} alınmıştır. Veri yükleme hücresi, Google Colab'a özgü dosya yükleme kodu içerdiği için eklenmemiştir.
+
+\lstinputlisting[caption={Veri temizleme ve dönüştürme (notebook bölüm 3).},label={lst:temizleme}]{code/temizleme.py}
+
+\lstinputlisting[caption={Öznitelikler, ön işleme hattı ve eğitim--test ayrımı (notebook bölüm 5).},label={lst:on-isleme}]{code/on_isleme.py}
+
+\lstinputlisting[caption={Modellerin tanımlanması ve eğitilmesi (notebook bölüm 6).},label={lst:modeller}]{code/modeller.py}
+
+\lstinputlisting[caption={Test kümesinde değerlendirme (notebook bölüm 7).},label={lst:degerlendirme}]{code/degerlendirme.py}
+
+\section*{Ek Analiz Betikleri}
+
+Final raporu için yapılan ek analizlerin ve şekillerin betikleri \kod{scripts/} klasöründedir (\tabref{tab:betikler}). Bu betikler özgün projenin parçası değildir.
+
+\begin{table}[htbp]
+\centering
+\caption{Ek analiz betikleri.}\label{tab:betikler}
+\small
+\begin{tabularx}{\linewidth}{@{}l L@{}}
+\toprule
+\thead{Dosya} & \thead{İşlev} \\
+\midrule
+\kod{reproduce.py}       & Notebook'taki temizlik, ön işleme, eğitim ve değerlendirme kodlarını aynı ayarlarla yeniden çalıştırır; yalnızca veri okuma adımı Colab yerine dosya yolu kullanır. \\
+\kod{additional.py}      & Uç değer duyarlılığı, artık istatistikleri ve permütasyon önemini hesaplar; sonuçları \kod{results.json} dosyasına yazar. \\
+\kod{make\_figures.py}   & Rapordaki tüm grafikleri vektörel PDF olarak üretir. \\
+\kod{requirements.txt}   & Yeniden çalıştırmada kullanılan kütüphane sürümleri. \\
+\bottomrule
+\end{tabularx}
+\end{table}

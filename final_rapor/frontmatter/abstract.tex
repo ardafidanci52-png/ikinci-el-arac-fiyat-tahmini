@@ -1,0 +1,14 @@
+% =====================================================================
+%  Abstract (English)
+% =====================================================================
+\begin{otherlanguage}{english}
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+This project develops a machine learning workflow that predicts the asking price of used cars from listing attributes and compares two regression methods. The 4,009-record \enquote{Used Car Price Prediction Dataset}, published on Kaggle and compiled from Cars.com listings, was used. Price and mileage fields were converted to numeric form, and eight features were selected: brand, model, model year, mileage, fuel type, transmission, accident history and clean-title status. Missing-value imputation, scaling and categorical encoding were implemented inside a scikit-learn pipeline fitted on the training data only, in order to prevent data leakage. Linear Regression and Random Forest models were trained on a log-transformed target using 80\% of the data and evaluated on the remaining 20\%.
+
+On the test set, Linear Regression achieved the lower mean absolute error (MAE = 19,967.905~USD), whereas Random Forest achieved the lower root mean squared error (RMSE = 135,226.566~USD) and the higher coefficient of determination (R\textsuperscript{2} = 0.105). Additional analyses carried out for this final report show that the low R\textsuperscript{2} values are driven mainly by three test records priced above 1~million USD: these records account for approximately 95\% of the total squared error of both models, and excluding them raises R\textsuperscript{2} to 0.631 for Linear Regression and 0.654 for Random Forest. Permutation importance identified mileage, model year and brand as the most influential features, and revealed that the clean-title feature becomes constant after imputation and contributes nothing to the model. The results indicate that the two models perform similarly and that the comparison is sensitive to the chosen metric and to extreme values.
+
+\vspace{0.8em}
+\noindent\textsf{\textbf{\color{navy}Keywords:}} used car price prediction, machine learning, regression, linear regression, random forest, permutation importance
+\end{otherlanguage}

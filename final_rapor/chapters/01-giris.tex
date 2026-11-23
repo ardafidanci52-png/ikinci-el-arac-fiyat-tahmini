@@ -1,0 +1,46 @@
+% =====================================================================
+%  1. Giriş
+% =====================================================================
+\chapter{Giriş}\label{ch:giris}
+
+\section{Arka Plan}
+
+İkinci el araç piyasasında bir aracın fiyatı; markası, modeli, üretim yılı, kullanım miktarı, yakıt ve şanzıman türü, kaza geçmişi gibi çok sayıda etkene bağlıdır. Aynı marka ve modeldeki iki araç bile bu özelliklerdeki farklılıklar nedeniyle birbirinden oldukça farklı fiyatlarla ilana çıkabilmektedir. Bu durum, hem alıcılar hem de satıcılar için makul bir fiyat aralığı belirlemeyi zorlaştırmaktadır.
+
+Çevrim içi ilan platformlarında biriken büyük miktardaki ilan verisi, fiyat belirleme sürecinin veriye dayalı yöntemlerle desteklenmesine olanak tanır. Araç fiyatlarının regresyon yöntemleriyle tahmin edilmesi literatürde incelenen bir problemdir ve farklı yöntemlerin tahmin doğruluğu üzerine karşılaştırmalı çalışmalar bulunmaktadır \parencite{lessmann2017,gao2024}.
+
+\section{Problem Tanımı}
+
+Bu projede ele alınan problem, bir araç ilanında yer alan özelliklerden o ilanın fiyatını (ABD doları cinsinden) tahmin etmektir. Hedef değişken sürekli bir sayı olduğundan problem, denetimli öğrenme kapsamında bir \emph{regresyon} problemidir. Kullanılan veri setindeki fiyatlar \emph{ilan fiyatlarıdır}; aracın gerçekte hangi fiyattan satıldığı bilgisi veri setinde yer almamaktadır.
+
+\section{Projenin Amacı ve Hedefleri}
+
+Projenin amacı, ikinci el araç ilanı verisini analiz etmek, uygun veri ön işleme adımlarını uygulamak ve iki farklı regresyon yönteminin tahmin performansını karşılaştırmaktır. Bu doğrultuda belirlenen hedefler şunlardır:
+
+\begin{itemize}
+  \item Veri setinin yapısını, değişken türlerini ve veri kalitesini incelemek,
+  \item metin biçimindeki fiyat ve kilometre alanlarını sayısal biçime dönüştürmek,
+  \item bilgi sızıntısını önleyen, tekrarlanabilir bir ön işleme hattı kurmak,
+  \item Doğrusal Regresyon (LR) ve Rastgele Orman (RF) modellerini aynı eğitim ve test kümeleri üzerinde eğitip değerlendirmek,
+  \item modelleri MAE, RMSE ve R\textsuperscript{2} metrikleriyle karşılaştırmak ve sonuçları yorumlamak.
+\end{itemize}
+
+\section{Kapsam ve Sınırlılıklar}
+
+Çalışma, tek bir açık veri seti (\bolref{ch:veri}) ve iki regresyon yöntemiyle sınırlıdır. Proje kapsamında veri inceleme, temizleme, keşifsel veri analizi, model eğitimi ve değerlendirme adımları gerçekleştirilmiştir. Kullanıcıdan tek bir araç bilgisi alarak anlık tahmin üreten bir arayüz geliştirilmemiştir; tahminler test kümesi üzerinde toplu olarak üretilmektedir.
+
+Başlıca sınırlılıklar şunlardır: veri seti ABD pazarındaki ilanlardan oluşmaktadır ve sonuçlar başka pazarlara doğrudan genellenemez; fiyatlar gerçek satış fiyatı değil ilan fiyatıdır; değerlendirme tek bir rastgele eğitim--test ayrımına dayanmaktadır ve model hiperparametreleri ayarlanmamıştır. Bu sınırlılıklar \bolref{sec:sinirliliklar} içinde ayrıntılı olarak tartışılmaktadır.
+
+\section{Özgün Çalışma ve Ek Analizlerin Ayrımı}\label{sec:ayrim}
+
+Raporda iki tür içerik bulunmaktadır ve bunlar bilinçli olarak birbirinden ayrılmıştır:
+
+\begin{bilgikutusu}[Raporun okunmasına ilişkin not]
+\textbf{Özgün proje çalışması:} Proje ekibinin Google Colab notebook'unda gerçekleştirdiği veri hazırlama, model eğitimi ve değerlendirme adımlarıdır. \tabref{tab:ana-sonuclar} içindeki metrikler, notebook çıktısından değiştirilmeden aktarılmıştır.
+
+\textbf{Final raporu için yapılan ek analizler:} Özgün notebook'ta bulunmayan; gerçek--tahmin grafikleri, artık (hata) dağılımı, uç değer duyarlılık analizi ve permütasyon önemi analizleridir. Bu analizler, özgün kodun aynı veri ve aynı ayarlarla yeniden çalıştırılmasıyla elde edilmiştir (\bolref{sec:ek-yontem}). İlgili şekil ve tablo açıklamaları \enquote{\ekanaliz} ifadesiyle başlamaktadır.
+\end{bilgikutusu}
+
+\section{Raporun Düzeni}
+
+\bolref{ch:kuramsal} kullanılan yöntemlerin kuramsal temelini ve ilgili çalışmaları özetlemektedir. \bolref{ch:veri} veri setini ve veri kalitesini, \bolref{ch:yontem} uygulanan ön işleme ve modelleme adımlarını açıklamaktadır. \bolref{ch:bulgular} özgün sonuçları ve ek analizleri sunmakta, \bolref{ch:tartisma} bu sonuçları yorumlamakta, \bolref{ch:sonuc} ise çalışmayı özetleyerek gelecek çalışmalar için öneriler getirmektedir. Seçilmiş kaynak kodlar, UML diyagramları, proje bağlantıları ve ekip katkıları eklerde yer almaktadır.

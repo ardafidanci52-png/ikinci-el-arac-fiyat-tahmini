@@ -1,0 +1,34 @@
+% =====================================================================
+%  listings.tex  -  Python kod listeleri
+%  Not: listings UTF-8'i dogrudan desteklemez; Turkce karakterler ve
+%  en tire "literate" ile eslenir (code/ klasorundeki dosyalarda gecenler).
+% =====================================================================
+\lstdefinestyle{python}{
+  language=Python,
+  basicstyle=\ttfamily\footnotesize\color{navy!90!black},
+  keywordstyle=\color{accent}\bfseries,
+  stringstyle=\color{textgray},
+  commentstyle=\color{textgray}\itshape,
+  numberstyle=\ttfamily\scriptsize\color{rulegray!70!black},
+  numbers=left, numbersep=9pt, stepnumber=1,
+  backgroundcolor=\color{codebg},
+  frame=leftline, framerule=1.6pt, rulecolor=\color{navy},
+  framesep=8pt, xleftmargin=24pt, framexleftmargin=6pt,
+  aboveskip=10pt, belowskip=8pt,
+  breaklines=true, breakatwhitespace=true,
+  postbreak=\mbox{\textcolor{rulegray}{$\hookrightarrow$}\space},
+  showstringspaces=false, tabsize=4, columns=fullflexible, keepspaces=true,
+  upquote=true, captionpos=t,
+  morekeywords={True,False,None},
+  literate=
+    {ç}{{\c{c}}}1 {Ç}{{\c{C}}}1
+    {ğ}{{\u{g}}}1 {Ğ}{{\u{G}}}1
+    {ı}{{\i}}1    {İ}{{\.I}}1
+    {ö}{{\"o}}1   {Ö}{{\"O}}1
+    {ş}{{\c{s}}}1 {Ş}{{\c{S}}}1
+    {ü}{{\"u}}1   {Ü}{{\"U}}1
+    {–}{{\textendash}}1
+}
+\lstset{style=python}
+\renewcommand{\lstlistingname}{Kod}
+\renewcommand{\lstlistlistingname}{Kod Listesi}

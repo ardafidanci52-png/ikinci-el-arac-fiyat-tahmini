@@ -1,0 +1,12 @@
+% =====================================================================
+%  Ozet
+% =====================================================================
+\chapter*{Özet}
+\addcontentsline{toc}{chapter}{Özet}
+
+Bu çalışmada, ikinci el araç ilanlarının özelliklerinden ilan fiyatını tahmin eden bir makine öğrenmesi iş akışı geliştirilmiş ve iki regresyon yöntemi karşılaştırılmıştır. Kaggle üzerinde yayımlanan ve Cars.com ilanlarından derlenen 4.009 kayıtlık \enquote{Used Car Price Prediction Dataset} veri seti kullanılmıştır. Fiyat ve kilometre alanları sayısal biçime dönüştürülmüş; marka, model, model yılı, kilometre, yakıt türü, şanzıman, kaza geçmişi ve temiz başlık bilgisinden oluşan sekiz öznitelik seçilmiştir. Eksik değer doldurma, ölçekleme ve kategorik kodlama adımları, bilgi sızıntısını önlemek amacıyla yalnızca eğitim verisi üzerinde öğrenilen bir scikit-learn hattı (Pipeline) içinde uygulanmıştır. Doğrusal Regresyon ve Rastgele Orman modelleri, logaritmik dönüşüm uygulanmış hedef değişken üzerinde, verinin \%80'i ile eğitilmiş ve \%20'lik test kümesinde değerlendirilmiştir.
+
+Test kümesinde Doğrusal Regresyon daha düşük ortalama mutlak hata (MAE = \num{19967.905}~USD), Rastgele Orman ise daha düşük kök ortalama kare hata (RMSE = \num{135226.566}~USD) ve daha yüksek belirlilik katsayısı (R\textsuperscript{2} = \num{0.105}) vermiştir. Final raporu için yapılan ek analizler, düşük R\textsuperscript{2} değerlerinin büyük ölçüde test kümesine düşen ve fiyatı 1~milyon USD'yi aşan üç kayıttan kaynaklandığını göstermiştir: bu üç kayıt, her iki modelde toplam kare hatanın yaklaşık \%95'ini oluşturmakta; çıkarıldıklarında R\textsuperscript{2} değeri Doğrusal Regresyon için \num{0.631}, Rastgele Orman için \num{0.654} olmaktadır. Permütasyon önemi analizinde kilometre, model yılı ve marka en etkili öznitelikler olarak bulunmuş; temiz başlık bilgisinin eksik değer doldurma sonrası sabit hâle geldiği ve modele katkı sağlamadığı belirlenmiştir. Sonuçlar, iki modelin performansının birbirine yakın olduğunu ve değerlendirmenin seçilen metriğe ve uç değerlere duyarlı olduğunu ortaya koymaktadır.
+
+\vspace{0.8em}
+\noindent\textsf{\textbf{\color{navy}Anahtar Kelimeler:}} ikinci el araç fiyat tahmini, makine öğrenmesi, regresyon, doğrusal regresyon, rastgele orman, permütasyon önemi

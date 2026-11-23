@@ -1,0 +1,151 @@
+% =====================================================================
+%  4. Yöntem
+% =====================================================================
+\chapter{Yöntem}\label{ch:yontem}
+
+Bu bölüm, proje ekibinin Google Colab notebook'unda uyguladığı adımları açıklamaktadır. Kodların ilgili bölümleri \ekref{app:kod} içinde değiştirilmeden verilmiştir. Final raporu için yapılan ek analizlerin yöntemi \bolref{sec:ek-yontem} içinde ayrıca tanımlanmıştır.
+
+\section{Genel İş Akışı}
+
+Projenin uçtan uca iş akışı \sekref{fig:akis} içinde gösterilmiştir. Veri seti yüklendikten sonra temizlenmekte, keşifsel olarak incelenmekte, eğitim ve test kümelerine ayrılmakta, ardından iki model aynı ön işleme hattıyla eğitilip test kümesinde karşılaştırılmaktadır.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\sffamily\small,
+  node distance=5mm and 6mm,
+  adim/.style={draw=navy, line width=0.6pt, fill=white, rounded corners=2pt,
+               text width=3.05cm, minimum height=1.25cm, align=center, inner sep=4pt},
+  model/.style={adim, fill=accentlight},
+  ek/.style={draw=accent, dashed, line width=0.6pt, rounded corners=2pt, fill=white,
+             text width=3.05cm, minimum height=1.25cm, align=center, inner sep=4pt, text=accent},
+  ok/.style={-{Stealth[length=2.2mm]}, draw=navy, line width=0.6pt},
+  baslik/.style={font=\sffamily\bfseries\footnotesize, text=navy}
+]
+  % 1. satir
+  \node[adim] (yukle) {CSV yükleme\\[1pt]{\footnotesize\color{textgray}4.009 $	imes$ 12}};
+  \node[adim, right=of yukle] (temiz) {Temizleme ve dönüştürme\\[1pt]{\footnotesize\color{textgray}price, milage $ightarrow$ sayı}};
+  \node[adim, right=of temiz] (kva) {Keşifsel veri analizi\\[1pt]{\footnotesize\color{textgray}özet, grafikler}};
+  \node[adim, right=of kva] (oz) {Öznitelik seçimi\\[1pt]{\footnotesize\color{textgray}8 öznitelik}};
+  % 2. satir
+  \node[adim, below=12mm of oz] (bol) {Eğitim / test ayrımı\\[1pt]{\footnotesize\color{textgray}\%80 / \%20, seed 42}};
+  \node[model, left=of bol] (hat) {Ön işleme hattı\\[1pt]{\footnotesize\color{textgray}doldurma, ölçekleme, one-hot}};
+  \node[model, left=of hat] (egit) {Model eğitimi\\[1pt]{\footnotesize\color{textgray}LR ve RF, hedef: log(1+y)}};
+  \node[adim, left=of egit] (deg) {Test ve değerlendirme\\[1pt]{\footnotesize\color{textgray}MAE, RMSE, R\textsuperscript{2}}};
+  % ek analiz
+  \node[ek, below=9mm of deg] (ek) {Ek analizler\\[1pt]{\footnotesize final raporu}};
+  \node[font=\sffamily\footnotesize, text=accent, right=4mm of ek, text width=8.6cm, align=left]
+     {Gerçek--tahmin grafikleri, artık dağılımı, uç değer duyarlılığı, permütasyon önemi (\bolref{sec:ek-analizler})};
+
+  \draw[ok] (yukle) -- (temiz);
+  \draw[ok] (temiz) -- (kva);
+  \draw[ok] (kva) -- (oz);
+  \draw[ok] (oz) -- (bol);
+  \draw[ok] (bol) -- (hat);
+  \draw[ok] (hat) -- (egit);
+  \draw[ok] (egit) -- (deg);
+  \draw[-{Stealth[length=2.2mm]}, draw=accent, dashed, line width=0.6pt] (deg) -- (ek);
+
+  \begin{scope}[on background layer]
+    \node[fit=(hat)(egit), draw=rulegray, rounded corners=3pt, inner sep=6pt,
+          label={[baslik]above:scikit-learn Pipeline}] {};
+  \end{scope}
+\end{tikzpicture}
+\caption{Projenin iş akışı. Dolgulu kutular, yalnızca eğitim verisiyle öğrenilen işlem hattını; kesikli kutu, final raporu için eklenen analizleri göstermektedir.}\label{fig:akis}
+\end{figure}
+
+\section{Veri Temizleme ve Dönüştürme}\label{sec:temizleme}
+
+Ham veride \kod{price} sütunu \enquote{\$10,300}, \kod{milage} sütunu ise \enquote{51,000 mi.} biçiminde metin olarak tutulmaktadır. Fiyattan dolar işareti ve virgüller, kilometreden ise rakam ve nokta dışındaki tüm karakterler düzenli ifadelerle (regex) silinmiş ve sonuç sayıya dönüştürülmüştür (\lstlistingname~\ref{lst:temizleme}). Ardından metin sütunlarında \enquote{} (boş), \enquote{–}, \enquote{-}, \enquote{N/A}, \enquote{na} ve \enquote{None} gösterimleri eksik değer olarak işaretlenmiştir. Fiyatı eksik olan kayıtların çıkarılması öngörülmüş, ancak veri setinde böyle bir kayıt bulunmadığından 4.009 kaydın tamamı korunmuştur. Tekrarlanan kayıt bulunmadığından tekrar silme işlemi gerekmemiştir. Uç değerler için herhangi bir çıkarma veya sınırlama uygulanmamıştır.
+
+\section{Öznitelik Seçimi}
+
+Modelde iki sayısal (\kod{model\_year}, \kod{milage}) ve altı kategorik (\kod{brand}, \kod{model}, \kod{fuel\_type}, \kod{transmission}, \kod{accident}, \kod{clean\_title}) olmak üzere sekiz öznitelik kullanılmıştır. Notebook'ta belirtildiği üzere \kod{engine}, \kod{ext\_col} ve \kod{int\_col} sütunları ilk model karşılaştırmasına dahil edilmemiştir. Yeni öznitelik türetme (öznitelik mühendisliği) yapılmamıştır.
+
+\section{Ön İşleme Hattı ve Bilgi Sızıntısının Önlenmesi}
+
+Ön işleme adımları, scikit-learn \parencite{pedregosa2011} \kod{ColumnTransformer} ve \kod{Pipeline} yapılarıyla tanımlanmıştır (\tabref{tab:on-isleme}). Bu yapı sayesinde eksik değer doldurma değerleri, ölçekleme parametreleri ve kategori listeleri yalnızca eğitim kümesinden öğrenilmekte; test kümesine yalnızca uygulanmaktadır. Böylece test verisine ait bilginin modele sızması önlenmiştir.
+
+\begin{table}[htbp]
+\centering
+\caption{Ön işleme hattının adımları.}\label{tab:on-isleme}
+\small
+\begin{tabularx}{\linewidth}{@{}l l L@{}}
+\toprule
+\thead{Öznitelik grubu} & \thead{Adım} & \thead{Ayar ve etkisi} \\
+\midrule
+Sayısal (2)   & Eksik değer doldurma & \kod{SimpleImputer(strategy="median")}; bu sütunlarda eksik değer yoktur \\
+              & Ölçekleme            & \kod{StandardScaler}; ortalama 0, standart sapma 1 \\
+\addlinespace
+Kategorik (6) & Eksik değer doldurma & \kod{SimpleImputer(strategy="most\_frequent")}; eğitim kümesindeki en sık değer \\
+              & One-hot kodlama      & \kod{OneHotEncoder(min\_frequency=5, handle\_unknown="infrequent\_if\_exist")}; eğitim kümesinde 5'ten az görülen kategoriler tek bir \enquote{seyrek} sütunda birleştirilir, testte görülen yeni kategoriler bu sütuna atanır \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Eğitim kümesinde en sık değerle doldurma sonucunda kategorik sütunlardaki eksik değerler şu değerleri almıştır: \kod{fuel\_type} için \enquote{Gasoline}, \kod{accident} için \enquote{None reported}, \kod{clean\_title} için \enquote{Yes} ve \kod{transmission} için \enquote{A/T}. Kodlama sonrasında model girdisi 203 sütundan oluşmaktadır. Eğitim kümesinde görülen \num{1634} farklı model adının \num{1517}'si 5'ten az gözleme sahip olduğu için tek bir seyrek kategoride birleşmiş; yalnızca 117 model adı kendi sütununu almıştır. Bu ayrıntılar özgün hattın davranışıdır ve \bolref{sec:ek-yontem} içinde açıklanan yeniden çalıştırma sırasında tespit edilmiştir.
+
+\section{Eğitim ve Test Kümelerinin Ayrılması}
+
+Veri, \kod{train\_test\_split} fonksiyonu ile \%80 eğitim (\num{3207} kayıt) ve \%20 test (802 kayıt) olarak rastgele ayrılmıştır. Sonuçların tekrarlanabilir olması için \kod{random\_state=42} kullanılmıştır. Ayrı bir doğrulama kümesi ve çapraz doğrulama kullanılmamıştır; bu nedenle tüm metrikler tek bir test kümesine dayanmaktadır.
+
+\section{Model Yapılandırmaları}
+
+Her iki model de aynı ön işleme hattının ardına eklenmiş ve \kod{TransformedTargetRegressor} ile sarmalanmıştır. Bu sarmalayıcı, eğitim sırasında hedefe $\log(1+y)$ dönüşümünü uygular, tahminleri ise $\exp(\hat{z})-1$ ile dolar ölçeğine geri çevirir (\denkref{eq:log}). Değerlendirme öncesinde negatif tahminler sıfıra eşitlenmiştir. Model ayarları \tabref{tab:model-ayarlari} içinde özetlenmiştir; hiperparametre araması yapılmamıştır.
+
+\begin{table}[htbp]
+\centering
+\caption{Model yapılandırmaları.}\label{tab:model-ayarlari}
+\small
+\begin{tabularx}{\linewidth}{@{}l L L@{}}
+\toprule
+\thead{Ayar} & \thead{Doğrusal Regresyon} & \thead{Rastgele Orman} \\
+\midrule
+Sınıf                 & \kod{LinearRegression}           & \kod{RandomForestRegressor} \\
+Açıkça verilen ayarlar & -- (varsayılanlar)              & \kod{n\_estimators=250}, \kod{min\_samples\_leaf=2}, \kod{random\_state=42}, \kod{n\_jobs=-1} \\
+Önemli varsayılanlar  & Sabit terim dahil, düzenlileştirme yok & Önyükleme örneklemi açık; \kod{max\_features=1.0} (her bölünmede tüm öznitelikler değerlendirilir) \\
+Hedef dönüşümü        & \kod{log1p} / \kod{expm1}        & \kod{log1p} / \kod{expm1} \\
+Tahmin sonrası        & $\max(\hat{y}, 0)$               & $\max(\hat{y}, 0)$ \\
+\bottomrule
+\end{tabularx}
+\tablenote{Varsayılan değerler scikit-learn belgelerine göredir; notebook'ta \kod{max\_features} belirtilmediği için kütüphane varsayılanı kullanılmıştır.}
+\end{table}
+
+Eğitilen modeller test kümesindeki 802 kayıt için tahmin üretmiş; MAE, RMSE ve R\textsuperscript{2} değerleri (\bolref{sec:metrikler}) dolar ölçeğinde hesaplanmıştır. Notebook, sonuç tablosunu MAE değerine göre sıralamakta ve en düşük MAE değerine sahip model için gerçek--tahmin grafiği çizmektedir.
+
+\section{Deney Ortamı}\label{sec:ortam}
+
+Özgün çalışma, Google Colab üzerinde Python~3 ile gerçekleştirilmiştir. Kullanılan kütüphaneler Pandas \parencite{mckinney2010}, NumPy \parencite{harris2020}, Matplotlib \parencite{hunter2007} ve scikit-learn \parencite{pedregosa2011}'dir. Colab oturumundaki kütüphane sürümleri ve donanım bilgisi notebook'ta kaydedilmemiştir: \eksik{Colab'daki scikit-learn sürümü teyit edilecek}.
+
+Ek analizler için özgün kod, yerel bir bilgisayarda izole bir Python sanal ortamında yeniden çalıştırılmıştır (\tabref{tab:ortam}).
+
+\begin{table}[htbp]
+\centering
+\caption{Yeniden çalıştırma ortamı.}\label{tab:ortam}
+\small
+\begin{tabular}{@{}l l@{}}
+\toprule
+\thead{Bileşen} & \thead{Sürüm} \\
+\midrule
+İşletim sistemi & Windows 11 \\
+Python          & 3.13.14 \\
+pandas          & 3.1.1 \\
+NumPy           & 2.5.5 \\
+scikit-learn    & 1.9.1 \\
+Matplotlib      & 3.11.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Ek Analizlerin Yöntemi}\label{sec:ek-yontem}
+
+Final raporu için, özgün notebook'ta bulunmayan dört analiz yapılmıştır. Tüm analizlerde özgün veri dosyası (\kod{used\_cars.csv}), özgün temizlik adımları, aynı sekiz öznitelik, aynı ön işleme hattı, aynı model ayarları ve aynı \kod{random\_state=42} ile elde edilen aynı eğitim--test ayrımı kullanılmıştır. Yerel CSV dosyasının notebook'ta kullanılan dosyayla aynı olduğu, notebook'un yazdırdığı satır/sütun sayıları, özet istatistikler ve eksik değer sayılarının birebir eşleşmesiyle doğrulanmıştır.
+
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Yeniden üretilebilirlik kontrolü:} Özgün metrikler yeniden hesaplanmış ve notebook çıktısıyla karşılaştırılmıştır.
+  \item \textbf{Gerçek--tahmin ve artık analizi:} Her iki model için gerçek ve tahmin edilen fiyatlar logaritmik eksenlerde çizilmiş; artıklar, modellerin eğitildiği ölçek olan logaritmik ölçekte $\log(1+\hat{y}) - \log(1+y)$ olarak hesaplanmıştır.
+  \item \textbf{Uç değer duyarlılık analizi:} Metrikler, test kümesindeki fiyatı 1~milyon USD'yi aşan üç kayıt dahil ve hariç olmak üzere iki kez hesaplanmıştır. Modeller yeniden eğitilmemiş; yalnızca değerlendirme kümesi değiştirilmiştir.
+  \item \textbf{Permütasyon önemi:} Eğitilmiş Rastgele Orman modelinde, test kümesindeki sekiz orijinal sütunun her biri ayrı ayrı 10 kez karıştırılmış (\kod{random\_state=42}) ve hatadaki ortalama artış hesaplanmıştır. Birincil ölçüt, uç değerlerden daha az etkilenen logaritmik ölçekteki MAE'dir; karşılaştırma için dolar ölçeğindeki MAE de raporlanmıştır.
+\end{enumerate}
+
+Analiz betikleri ve sonuç dosyası rapor kaynaklarıyla birlikte \kod{scripts/} klasöründe yer almaktadır (\ekref{app:kod}).
