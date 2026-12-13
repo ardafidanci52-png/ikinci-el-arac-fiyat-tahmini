@@ -218,3 +218,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Test otomasyonu (pytest JUnit raporu)
+test-results/
