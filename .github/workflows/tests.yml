@@ -1,0 +1,58 @@
+name: Testler
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Depoyu al
+        uses: actions/checkout@v4
+
+      - name: Python kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Bağımlılıkları yükle
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Testleri çalıştır
+        run: |
+          mkdir -p test-results
+          pytest -v --junitxml=test-results/junit.xml
+
+      - name: Test özetini yaz
+        if: always()
+        run: |
+          python - <<'EOF' >> "$GITHUB_STEP_SUMMARY"
+          import xml.etree.ElementTree as ET
+          try:
+              s = ET.parse("test-results/junit.xml").getroot()
+              s = s if s.tag == "testsuite" else s.find("testsuite")
+              t, f, e, k = (int(s.get(a, 0)) for a in ("tests", "failures", "errors", "skipped"))
+              print("## Pytest sonuçları\n")
+              print("| Toplam | Geçti | Başarısız | Hata | Atlandı | Süre (s) |")
+              print("|---|---|---|---|---|---|")
+              print(f"| {t} | {t-f-e-k} | {f} | {e} | {k} | {float(s.get('time', 0)):.1f} |")
+          except FileNotFoundError:
+              print("Test raporu üretilemedi.")
+          EOF
+
+      - name: Test raporunu yükle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pytest-raporu
+          path: test-results/junit.xml
