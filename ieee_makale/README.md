@@ -62,6 +62,9 @@ ieee_makale/
 │  ├─ compare_results.py   İki results.json'ı toleransla karşılaştırır
 │  ├─ make_figures_ieee.py IEEE şekilleri
 │  ├─ check_ieee.py        Statik kontrol (yollar, ref/cite, Unicode, sayıların doğruluğu)
+│  ├─ make_uml.py          Final UML diyagramları (Use Case, Class, Activity)
+│  ├─ make_test_figure.py  PyTest terminal çıktısı şekli
+│  ├─ pytest_cikti.txt     Şekildeki pytest çıktısının ham hâli
 │  └─ requirements.txt     Kütüphane sürümleri
 └─ README.md
 ```
@@ -69,8 +72,13 @@ ieee_makale/
 ## 4. Özgün sonuçlar ve ek analizler
 
 - **Tablo II** özgün Google Colab notebook çıktısıdır; değerler değiştirilmemiştir.
-- **Bölüm III-B**, **Tablo III–IV** ve **Şekil 2–3** bu makale için yapılan ek analizlerdir;
+- **Bölüm III-B**, **Tablo III–IV** ve **Şekil 5–6** bu makale için yapılan ek analizlerdir;
   açıklamaları "Ek analiz" ile başlar.
+
+- **Bölüm II-F** (Yazılım Tasarımı): final UML diyagramları, Şekil 2–4 (tam sayfa genişliğinde).
+- **Bölüm IV** (Yazılım Testi): PyTest, Tablo V–VII ve terminal çıktısı şekli.
+  Şekildeki çıktı `scripts/pytest_cikti.txt` dosyasından üretilir; testler depo kökünde
+  `pytest -v` ile yeniden çalıştırılabilir.
 
 ## 5. Yeniden üretme
 
@@ -85,6 +93,8 @@ python reproduce.py ../../used_cars.csv state.pkl
 python additional.py state.pkl .            (results.json'ın üzerine yazar)
 python compare_results.py results.json ../../final_rapor/scripts/results.json
 python make_figures_ieee.py ../../used_cars.csv state.pkl results.json ../figures
+python make_uml.py
+python make_test_figure.py
 python check_ieee.py
 ```
 

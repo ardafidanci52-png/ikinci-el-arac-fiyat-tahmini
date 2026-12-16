@@ -1,0 +1,21 @@
+brand,model,model_year,milage,fuel_type,transmission,accident,clean_title,gercek_fiyat,tahmin_Linear_Regression,tahmin_Random_Forest
+Lexus,IS 300 Base,2018,50992.0,Gasoline,A/T,At least 1 accident or damage reported,Yes,28000,34011.8,31513.41
+Chevrolet,Impala Base,2004,64500.0,Gasoline,A/T,None reported,Yes,5900,14735.18,15651.62
+RAM,2500 SLT,2017,86000.0,Diesel,6-Speed A/T,At least 1 accident or damage reported,Yes,41000,41196.21,40814.21
+Mercedes-Benz,SL-Class SL 550,2013,24933.0,Gasoline,Transmission w/Dual Shift Mode,At least 1 accident or damage reported,Yes,40250,45335.39,37207.73
+Ford,Shelby GT350R Base,2018,18500.0,Gasoline,M/T,At least 1 accident or damage reported,Yes,77999,38031.55,44780.37
+GMC,Yukon SLT,2018,85500.0,Gasoline,A/T,At least 1 accident or damage reported,Yes,35899,28137.76,32448.22
+Volvo,V60 Cross Country T5,2020,10500.0,Gasoline,8-Speed A/T,None reported,Yes,36000,42056.11,55801.36
+Nissan,Titan XD SV,2020,10001.0,Gasoline,9-Speed Automatic,None reported,Yes,47214,36793.27,50683.06
+BMW,330 i,2005,59300.0,Gasoline,M/T,None reported,Yes,30900,16230.44,15243.97
+Lexus,RX 330 Base,2006,110250.0,Gasoline,A/T,None reported,Yes,11000,13619.54,8018.3
+BMW,Z4 sDrive28i,2014,36812.0,Gasoline,Transmission w/Dual Shift Mode,None reported,Yes,27000,31881.62,29145.09
+Chevrolet,Corvette Base,2002,44168.0,Gasoline,4-Speed A/T,None reported,Yes,30000,24712.23,23611.76
+Ford,F-150 XLT,2020,92000.0,Gasoline,10-Speed A/T,None reported,Yes,29999,32692.43,34389.68
+Honda,Odyssey EX-L,2022,18385.0,Gasoline,10-Speed A/T,None reported,Yes,37950,60600.02,62425.89
+Mercedes-Benz,SL-Class SL600 Roadster,2005,93000.0,Gasoline,A/T,None reported,Yes,22500,15740.57,11342.34
+Buick,LaCrosse Leather,2012,19079.0,Hybrid,6-Speed A/T,None reported,Yes,15995,23760.01,37071.79
+Ford,Mustang GT Premium,2016,40570.0,Gasoline,6-Speed M/T,At least 1 accident or damage reported,Yes,30490,30154.91,29571.64
+Porsche,911 Carrera 4S Cabriolet,2009,25500.0,Gasoline,6-Speed M/T,None reported,Yes,79995,56201.5,49775.82
+Dodge,Avenger SE,2014,124705.0,E85 Flex Fuel,A/T,None reported,Yes,6499,17753.19,17199.56
+Audi,S7 4.0T Premium Plus,2017,52500.0,Gasoline,Transmission w/Dual Shift Mode,None reported,Yes,39999,34660.13,43659.56

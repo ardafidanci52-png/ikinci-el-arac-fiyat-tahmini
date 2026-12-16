@@ -44,7 +44,7 @@ if "\\bstctlcite{IEEEexample:BSTcontrol}" not in body: P.append("bstctlcite eksi
 # 2b. tablo/sekil numaralari (kaynaktaki sira) ile metindeki ilk atif sirasi ayni olmali
 for kind, prefix in [("table", "tab:"), ("figure", "fig:")]:
     float_order = [re.search(r"\\label\{([^}]+)\}", body[m.start():]).group(1)
-                   for m in re.finditer(r"\\begin\{" + kind + r"\}", body)]
+                   for m in re.finditer(r"\\begin\{" + kind + r"\*?\}", body)]
     first = []
     for m in re.finditer(r"\\ref\{(" + prefix + r"[^}]+)\}", body):
         if m.group(1) not in first: first.append(m.group(1))
@@ -131,7 +131,7 @@ for ad, f in [("LR", "resid_Linear.npy"), ("RF", "resid_Random.npy")]:
             P.append(f"Tablo IV uyusmuyor: {ad} gercek={gercek:.0f} tahmin={tahmin:.0f}")
 
 # 7. kelime sayisi (yaklasik)
-txt = re.sub(r"\\begin\{(table|figure)\}.*?\\end\{\1\}", " ", body, flags=re.S)
+txt = re.sub(r"\\begin\{(table\*?|figure\*?)\}.*?\\end\{\1\}", " ", body, flags=re.S)
 txt = re.sub(r"\\[a-zA-Z]+\*?(\[[^\]]*\])?", " ", txt)
 words = len(re.findall(r"[A-Za-zÇĞİÖŞÜçğıöşü0-9][\w'’.,-]*", txt))
 

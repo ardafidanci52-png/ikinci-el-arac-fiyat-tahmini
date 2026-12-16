@@ -1,0 +1,28 @@
+$ pytest -v <senaryo testleri, Tablo VI>
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\ardaf\OneDrive\Desktop\Proje\.venv\Scripts\python.exe
+rootdir: C:\Users\ardaf\OneDrive\Desktop\Proje
+configfile: pytest.ini
+collecting ... collected 15 items
+
+tests/test_veri_yukleme.py::test_eksik_sutunlu_dosya_hata_verir PASSED   [  6%]
+tests/test_on_isleme.py::test_fiyat_metinden_sayiya_cevrilir PASSED      [ 13%]
+tests/test_veri_kalitesi.py::test_bos_gosterimler_nan_yapilir[] PASSED   [ 20%]
+tests/test_veri_kalitesi.py::test_bos_gosterimler_nan_yapilir[\u2013] PASSED [ 26%]
+tests/test_veri_kalitesi.py::test_bos_gosterimler_nan_yapilir[-] PASSED  [ 33%]
+tests/test_veri_kalitesi.py::test_bos_gosterimler_nan_yapilir[N/A] PASSED [ 40%]
+tests/test_veri_kalitesi.py::test_bos_gosterimler_nan_yapilir[na] PASSED [ 46%]
+tests/test_veri_kalitesi.py::test_bos_gosterimler_nan_yapilir[None] PASSED [ 53%]
+tests/test_on_isleme.py::test_veri_sizintisi_yok_imputer_egitimden_ogrenir PASSED [ 60%]
+tests/test_on_isleme.py::test_bilinmeyen_kategori_hata_vermez PASSED     [ 66%]
+tests/test_model.py::test_negatif_tahmin_sifira_kirpilir PASSED          [ 73%]
+tests/test_metrikler.py::test_notebook_performansi_korunuyor[Linear Regression] PASSED [ 80%]
+tests/test_metrikler.py::test_notebook_performansi_korunuyor[Random Forest] PASSED [ 86%]
+tests/test_sistem.py::test_uctan_uca_calisma_ve_ciktilar PASSED          [ 93%]
+tests/test_sistem.py::test_olmayan_csv_anlasilir_hata_verir PASSED       [100%]
+
+============================= 15 passed in 8.19s ==============================
+
+$ pytest -q
+....................................................................     [100%]
+68 passed in 8.33s

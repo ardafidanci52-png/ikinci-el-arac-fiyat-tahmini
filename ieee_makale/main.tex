@@ -56,20 +56,20 @@ Marmara Üniversitesi\\
 
 % ---------------------------------------------------------------------
 \begin{abstract}
-Bu çalışmada ikinci el araç ilanlarının özelliklerinden ilan fiyatını tahmin eden bir makine öğrenmesi iş akışı geliştirilmiş ve iki regresyon yöntemi karşılaştırılmıştır. Cars.com ilanlarından derlenen 4.009 kayıtlık açık bir veri setinde marka, model, model yılı, kilometre, yakıt türü, şanzıman, kaza geçmişi ve temiz başlık bilgisi kullanılmıştır. Eksik değer doldurma, ölçekleme ve kategorik kodlama, bilgi sızıntısını önlemek için yalnızca eğitim verisiyle öğrenilen bir işlem hattında uygulanmış; Doğrusal Regresyon ve Rastgele Orman modelleri logaritmik hedef üzerinde verinin \%80'i ile eğitilip \%20'lik test kümesinde değerlendirilmiştir. Doğrusal Regresyon daha düşük ortalama mutlak hata (MAE = \num{19967.905}~USD), Rastgele Orman ise daha düşük kök ortalama kare hata (RMSE = \num{135226.566}~USD) ve daha yüksek \Rkare{} (\num{0.105}) vermiştir. Ek analizler, düşük \Rkare{} değerlerinin büyük ölçüde fiyatı 1 milyon USD'yi aşan üç test kaydından kaynaklandığını göstermiştir: bu kayıtlar toplam kare hatanın yaklaşık \%95'ini oluşturmaktadır. Kayıtların çıkarıldığı duyarlılık analizinde \Rkare{} değeri \num{0.631} ve \num{0.654} olmakla birlikte, bu değerler genel model başarısını göstermez. Permütasyon önemine göre kilometre, model yılı ve marka en etkili özniteliklerdir.
+Bu çalışmada ikinci el araç ilanlarının özelliklerinden ilan fiyatını tahmin eden bir makine öğrenmesi iş akışı geliştirilmiş ve iki regresyon yöntemi karşılaştırılmıştır. Cars.com ilanlarından derlenen 4.009 kayıtlık açık bir veri setinde marka, model, model yılı, kilometre, yakıt türü, şanzıman, kaza geçmişi ve temiz başlık bilgisi kullanılmıştır. Eksik değer doldurma, ölçekleme ve kategorik kodlama, bilgi sızıntısını önlemek için yalnızca eğitim verisiyle öğrenilen bir işlem hattında uygulanmış; Doğrusal Regresyon ve Rastgele Orman modelleri logaritmik hedef üzerinde verinin \%80'i ile eğitilip \%20'lik test kümesinde değerlendirilmiştir. Doğrusal Regresyon daha düşük ortalama mutlak hata (MAE = \num{19967.905}~USD), Rastgele Orman ise daha düşük kök ortalama kare hata (RMSE = \num{135226.566}~USD) ve daha yüksek \Rkare{} (\num{0.105}) vermiştir. Ek analizler, düşük \Rkare{} değerlerinin büyük ölçüde fiyatı 1 milyon USD'yi aşan üç test kaydından kaynaklandığını göstermiştir: bu kayıtlar toplam kare hatanın yaklaşık \%95'ini oluşturmaktadır. Kayıtların çıkarıldığı duyarlılık analizinde \Rkare{} değeri \num{0.631} ve \num{0.654} olmakla birlikte, bu değerler genel model başarısını göstermez. Permütasyon önemine göre kilometre, model yılı ve marka en etkili özniteliklerdir. Yazılım, komut satırından çalıştırılabilen ve test edilebilir bir Python paketi olarak yeniden düzenlenmiş; kullanım durumu, sınıf ve etkinlik diyagramlarıyla modellenmiş ve PyTest ile birim, entegrasyon ve sistem düzeyinde 68 otomatik testle doğrulanmıştır. Seçilen dokuz test senaryosunun tamamı beklenen sonucu vermiş, koda bilinçli olarak eklenen iki hata da testler tarafından yakalanmıştır.
 \end{abstract}
 
 \begin{IEEEkeywords}
-ikinci el araç, fiyat tahmini, makine öğrenmesi, doğrusal regresyon, rastgele orman, permütasyon önemi
+ikinci el araç, fiyat tahmini, makine öğrenmesi, doğrusal regresyon, rastgele orman, permütasyon önemi, yazılım testi, PyTest
 \end{IEEEkeywords}
 
 \begin{otherlanguage}{english}
 \renewcommand{\IEEEkeywordsname}{Keywords}
 \begin{abstract}
-This study develops a machine learning workflow that predicts the asking price of used cars from listing attributes and compares two regression methods. A public dataset of 4,009 Cars.com listings was used with brand, model, model year, mileage, fuel type, transmission, accident history and clean-title status as features. Imputation, scaling and categorical encoding were implemented in a pipeline fitted on the training data only, to prevent data leakage; Linear Regression and Random Forest models were trained on a log-transformed target using 80\% of the data and evaluated on the remaining 20\%. Linear Regression achieved the lower mean absolute error (MAE = 19,967.905~USD), whereas Random Forest achieved the lower root mean squared error (RMSE = 135,226.566~USD) and the higher \Rkare{} (0.105). Additional analyses show that the low \Rkare{} values are driven mainly by three test records priced above 1 million USD, which account for approximately 95\% of the total squared error. In a sensitivity analysis that excludes them, \Rkare{} rises to 0.631 and 0.654; these values do not by themselves demonstrate general model performance. Permutation importance identifies mileage, model year and brand as the most influential features.
+This study develops a machine learning workflow that predicts the asking price of used cars from listing attributes and compares two regression methods. A public dataset of 4,009 Cars.com listings was used with brand, model, model year, mileage, fuel type, transmission, accident history and clean-title status as features. Imputation, scaling and categorical encoding were implemented in a pipeline fitted on the training data only, to prevent data leakage; Linear Regression and Random Forest models were trained on a log-transformed target using 80\% of the data and evaluated on the remaining 20\%. Linear Regression achieved the lower mean absolute error (MAE = 19,967.905~USD), whereas Random Forest achieved the lower root mean squared error (RMSE = 135,226.566~USD) and the higher \Rkare{} (0.105). Additional analyses show that the low \Rkare{} values are driven mainly by three test records priced above 1 million USD, which account for approximately 95\% of the total squared error. In a sensitivity analysis that excludes them, \Rkare{} rises to 0.631 and 0.654; these values do not by themselves demonstrate general model performance. Permutation importance identifies mileage, model year and brand as the most influential features. The software was restructured as a testable Python package with a command-line interface, modeled with use case, class and activity diagrams, and verified with 68 automated PyTest tests at the unit, integration and system levels. All nine selected test scenarios produced the expected results, and two deliberately injected faults were detected by the test suite.
 \end{abstract}
 \begin{IEEEkeywords}
-used cars, price prediction, machine learning, linear regression, random forest, permutation importance
+used cars, price prediction, machine learning, linear regression, random forest, permutation importance, software testing, PyTest
 \end{IEEEkeywords}
 \end{otherlanguage}
 
@@ -80,7 +80,7 @@ used cars, price prediction, machine learning, linear regression, random forest,
 
 Lessmann ve Vo{\ss}~\cite{lessmann2017}, araçların yeniden satış fiyatı tahmininde farklı regresyon yöntemlerini karşılaştırmış; doğruluğun yönteme, ek bilgilerin varlığına ve veri heterojenliğine bağlı olduğunu göstermiş ve Rastgele Orman'ın bu problemde etkili sonuçlar verebildiğini raporlamıştır. Gao~\cite{gao2024}, çoklu doğrusal regresyon ile Rastgele Orman'ı karşılaştırmış ve incelediği veri setinde Rastgele Orman'ın daha başarılı olduğunu, üretim yılı ile kilometrenin önemli değişkenler olduğunu belirtmiştir.
 
-Bu çalışmanın amacı, açık bir ilan veri seti üzerinde Doğrusal Regresyon (LR) ve Rastgele Orman (RF) modellerini aynı veri hazırlama hattı, aynı eğitim--test ayrımı ve aynı metriklerle karşılaştırmaktır. Çalışmanın katkıları şunlardır: (i)~bilgi sızıntısını önleyen, tekrarlanabilir bir ön işleme ve modelleme hattı; (ii)~iki modelin MAE, RMSE ve \Rkare{} ile karşılaştırılması; (iii)~sonuçların uç değerlere duyarlılığını ve özniteliklerin katkısını inceleyen ek analizler.
+Bu çalışmanın amacı, açık bir ilan veri seti üzerinde Doğrusal Regresyon (LR) ve Rastgele Orman (RF) modellerini aynı veri hazırlama hattı, aynı eğitim--test ayrımı ve aynı metriklerle karşılaştırmaktır. Çalışmanın katkıları şunlardır: (i)~bilgi sızıntısını önleyen, tekrarlanabilir bir ön işleme ve modelleme hattı; (ii)~iki modelin MAE, RMSE ve \Rkare{} ile karşılaştırılması; (iii)~sonuçların uç değerlere duyarlılığını ve özniteliklerin katkısını inceleyen ek analizler; (iv)~UML diyagramlarıyla modellenen, PyTest ile birim, entegrasyon ve sistem düzeyinde test edilen ve GitHub Actions ile sürekli entegrasyona bağlanan çalıştırılabilir bir yazılım (Bölüm~\ref{sec:tasarim} ve~\ref{sec:test}).
 
 Makalede iki tür sonuç birbirinden ayrılmıştır. \emph{Özgün sonuçlar}, proje ekibinin Google Colab notebook'unda elde ettiği ve Bölüm~\ref{sec:ozgun} içinde değiştirilmeden verilen metriklerdir. \emph{Ek analizler} ise özgün kodun aynı veri ve ayarlarla yeniden çalıştırılmasıyla bu makale için üretilmiştir (Bölüm~\ref{sec:ek-yontem}); bu analizlere ait şekil ve tablo açıklamaları ``Ek analiz'' ifadesiyle başlamaktadır.
 
@@ -166,6 +166,37 @@ RMSE, hataların karesini aldığı için az sayıdaki büyük hataya MAE'den ç
 \subsection{Ek Analizler}\label{sec:ek-yontem}
 
 Ek analizler için özgün kod, yalnızca veri okuma adımı değiştirilerek yerel ve izole bir Python ortamında (Python 3.13.14, pandas 3.1.1, NumPy 2.5.5, scikit-learn 1.9.1) yeniden çalıştırılmıştır. Yerel veri dosyasının notebook'takiyle aynı olduğu, notebook'un yazdırdığı özet istatistikler ve eksik değer sayılarının birebir eşleşmesiyle doğrulanmıştır. Aynı eğitim--test ayrımı üzerinde dört analiz yapılmıştır: (i)~özgün metriklerin yeniden üretilmesi; (ii)~gerçek--tahmin grafikleri ve logaritmik ölçekte artıklar, $\log(1+\hat{y}) - \log(1+y)$; (iii)~metriklerin fiyatı 1 milyon USD'yi aşan üç test kaydı dahil ve hariç hesaplanması (modeller yeniden eğitilmeden); (iv)~RF için test kümesinde, her sütunun 10 kez karıştırıldığı permütasyon önemi~\cite{breiman2001}. Permütasyon öneminde birincil ölçüt, uç değerlerden daha az etkilenen logaritmik ölçekteki MAE artışıdır.
+
+\subsection{Yazılım Tasarımı}\label{sec:tasarim}
+
+Vize aşamasında Google Colab notebook'u olarak geliştirilen kod, final aşamasında test edilebilir bir Python paketine (\kod{arac\_fiyat}) dönüştürülmüştür. Model mantığı notebook ile aynı tutulmuş, yalnızca Colab'a özgü dosya yükleme adımı bir dosya yolundan okuma ile değiştirilmiştir. Paket; veri yükleme ve temizleme (\kod{veri}), öznitelik seçimi, bölme, ön işleme ve modeller (\kod{model}) ile tahmin ve metrik hesaplama (\kod{degerlendirme}) modüllerinden oluşur. Uygulama \kod{python -m arac\_fiyat} komutuyla çalıştırılır; komut, test kümesi metriklerini ekrana yazar ve sonuçları CSV dosyalarına kaydeder. Vize raporundaki UML diyagramları bu yapıya göre güncellenmiştir~\cite{omg_uml}.
+
+Kullanım durumu diyagramı (Şekil~\ref{fig:usecase}) sistemi dört aktörle modellemektedir: tahmin hattını çalıştıran ve sonuçları inceleyen kullanıcı, testleri çalıştıran geliştirici, notebook'un yürütüldüğü Google Colab ve her değişiklikte testleri otomatik olarak çalıştıran GitHub Actions. Tahmin hattı; veri yükleme, temizleme, eğitim, değerlendirme ve kaydetme durumlarını \emph{include} ilişkisiyle içerir. Veri dosyası bulunamadığında veya beklenen sütunlar eksik olduğunda hata bildirimi \emph{extend} ilişkisiyle devreye girer.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{uml_use_case.pdf}
+\caption{Kullanım durumu diyagramı (final sürümü). Vize sürümünden farklı olarak komut satırı uygulaması, otomatik testler ve sürekli entegrasyon aktörleri eklenmiştir.}
+\label{fig:usecase}
+\end{figure*}
+
+Sınıf diyagramı (Şekil~\ref{fig:class}), vize raporundaki kavramsal sınıfların yerine kodda gerçekten bulunan modülleri ve kullanılan scikit-learn sınıflarını göstermektedir; Python modülleri ``modül'' stereotipiyle sınıf olarak çizilmiştir. Her model, bir \kod{Pipeline} nesnesini sarmalayan bir \kod{TransformedTargetRegressor} örneğidir. \kod{Pipeline} ise bir \kod{ColumnTransformer} ile bir regresörden (\kod{LinearRegression} veya \kod{RandomForestRegressor}) oluşur. Bu kompozisyon, ön işleme parametrelerinin yalnızca eğitim verisinden öğrenilmesini yapısal olarak güvence altına alır. Test paketi, uygulamanın ve modüllerin davranışını dışarıdan doğrulayan ayrı bir bileşen olarak gösterilmiştir.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{uml_class.pdf}
+\caption{Sınıf diyagramı (final sürümü): \kod{arac\_fiyat} paketinin modülleri, test paketi ve kullanılan scikit-learn sınıfları arasındaki bağımlılık, kompozisyon ve kalıtım ilişkileri.}
+\label{fig:class}
+\end{figure*}
+
+Etkinlik diyagramı (Şekil~\ref{fig:activity}) komut satırı uygulamasının iş akışını kulvarlarla göstermektedir. Geçersiz veride uygulama anlaşılır bir hata mesajı yazar ve 1 çıkış koduyla sonlanır. Aksi hâlde veri temizlenip bölünür, iki model birbirinden bağımsız iki kolda eğitilir, metrikler hesaplanır ve sonuçlar CSV dosyalarına yazılır. Diyagramın alt bölümü, her \emph{push} ve \emph{pull request} işleminde GitHub Actions üzerinde çalışan sürekli entegrasyon akışını göstermektedir.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.84\textwidth]{uml_activity.pdf}
+\caption{Etkinlik diyagramı (final sürümü): \kod{python -m arac\_fiyat} komutunun iş akışı ve GitHub Actions sürekli entegrasyon akışı.}
+\label{fig:activity}
+\end{figure*}
 
 % =====================================================================
 \section{BULGULAR VE TARTIŞMA}\label{sec:bulgular}
@@ -261,11 +292,114 @@ RF & Tümü (802)   & \num{20353} & \num{135231} & \num{0.105} & \num{6576} \\
 \emph{Sınırlılıklar.} Değerlendirme tek bir rastgele ayrıma dayanmakta ve çapraz doğrulama içermemektedir; olası hatalı kayıtlar veri setinde kalmıştır; yalnızca iki yöntem ayarlanmadan karşılaştırılmıştır; fiyatlar ilan fiyatıdır ve yalnızca ABD pazarını temsil etmektedir.
 
 % =====================================================================
+\section{YAZILIM TESTİ}\label{sec:test}
+
+\subsection{Test Aracının Seçimi: PyTest}
+
+Projede test aracı olarak PyTest~\cite{pytest} kullanılmıştır. PyTest, Python için açık kaynaklı bir test çatısıdır. Testler sade \kod{assert} ifadeleriyle yazılır ve başarısız bir karşılaştırmada beklenen ile gerçekleşen değerler ayrıntılı olarak raporlanır. Projede aracın şu özelliklerinden yararlanılmıştır: (i)~\emph{fixture} mekanizması: veri yükleme, temizleme, bölme ve model eğitimi oturum kapsamlı fixture'lar olarak tanımlanmış, böylece modeller tüm test oturumunda yalnızca bir kez eğitilmiştir; (ii)~\kod{parametrize} ile aynı testin farklı girdilerle (ör. altı farklı boş değer gösterimi, iki model) çalıştırılması; (iii)~\kod{tmp\_path} ile her test için geçici klasör oluşturulması; (iv)~\kod{pytest.approx} ile kayan noktalı sayıların toleranslı karşılaştırılması; (v)~sürekli entegrasyon ortamlarınca okunabilen JUnit XML raporu.
+
+Proje bir grafik ya da web arayüzü içermediği için Selenium ve Appium gibi arayüz test araçları; bir web servisi sunmadığı için de Postman ve JMeter gibi API ve yük testi araçları doğrudan uygulanamamaktadır. JUnit ise Java projeleri içindir. Uygulama bir Python paketi ve komut satırı aracı olduğundan PyTest, örnek bir uygulamaya gerek kalmadan doğrudan projenin kendisine uygulanmıştır. Test paketi her \emph{push} ve \emph{pull request} işleminde GitHub Actions üzerinde Ubuntu ve Python~3.13 ile otomatik olarak çalıştırılmakta; sonuç özeti iş akışı sayfasına yazılmakta ve JUnit XML raporu indirilebilir çıktı olarak saklanmaktadır.
+
+\subsection{Test Teknikleri ve Test Paketi}
+
+Test paketinde altı dosyada toplam 68 test bulunmaktadır. Tablo~\ref{tab:testpaketi}, testlerin projenin hangi bölümünü sınadığını ve hangi teknikle yazıldığını özetlemektedir. Uygulanan teknikler şunlardır~\cite{myers2011}:
+
+\emph{Birim testi:} Fonksiyonlar küçük, yapay ve sonucu elle hesaplanabilen girdilerle tek tek sınanmıştır (ör. dört gözlemlik bir dizide MAE'nin 20 olması).
+
+\emph{Entegrasyon testi:} Fixture zinciri sayesinde yükleme, temizleme, bölme, eğitim ve değerlendirme adımları gerçek veri setiyle art arda çalıştırılmış ve modüllerin birlikte doğru çalıştığı doğrulanmıştır.
+
+\emph{Sistem testi:} Uygulama, kullanıcının çalıştıracağı biçimde (\kod{python -m arac\_fiyat}) ayrı bir süreçte başlatılmış; yalnızca çıkış kodu, ekran çıktısı ve üretilen dosyalar denetlenmiştir.
+
+\emph{Kara kutu testi:} İç yapıya bakılmadan girdi ve çıktı ilişkisi sınanmıştır. Girdiler denklik sınıflarına (geçerli CSV, dosyası olmayan CSV, sütunu eksik CSV) ayrılmış; eğitimde hiç görülmemiş bir marka ve eksik yakıt türü gibi sınır durumlar da denenmiştir.
+
+\emph{Beyaz kutu testi:} Kodun iç yapısı bilinerek yazılmıştır: ön işleme nesnesinin öğrendiği medyan ve ortalama değerlerin eğitim kümesinden geldiği, hiperparametrelerin beklenen değerlerde olduğu ve negatif tahminleri sıfıra kırpan dalın çalıştığı (sahte bir model nesnesiyle) doğrulanmıştır.
+
+\emph{Regresyon testi:} Modülün, notebook'taki özgün metrikleri (Tablo~\ref{tab:ozgun}) göreli $10^{-3}$, \Rkare{} için $0{,}005$ mutlak toleransla yeniden ürettiği denetlenmektedir. Böylece sonradan yapılan bir değişikliğin sonuçları fark edilmeden değiştirmesi önlenir.
+
+\begin{table}[!t]
+\caption{Test Paketinin Dağılımı (68 Test)}
+\label{tab:testpaketi}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l p{3.55cm} r@{}}
+\toprule
+Test dosyası & Sınanan bölüm ve teknik & Test \\
+\midrule
+\kod{test\_veri\_yukleme} & CSV okuma, sütun doğrulama, hata durumları (birim, kara kutu) & 8 \\
+\kod{test\_on\_isleme}    & Dönüşümler, bölme, veri sızıntısı, bilinmeyen kategori (birim, beyaz kutu) & 15 \\
+\kod{test\_veri\_kalitesi}& Eksik değerler, değer aralıkları, boş gösterimler (birim, parametrik) & 14 \\
+\kod{test\_model}         & Hiperparametreler, eğitim, tahmin geçerliliği (entegrasyon, beyaz kutu) & 20 \\
+\kod{test\_metrikler}     & Metrik formülleri, özgün sonuçların korunması (birim, regresyon) & 9 \\
+\kod{test\_sistem}        & Komut satırı uygulaması uçtan uca (sistem, kara kutu) & 2 \\
+\midrule
+Toplam & & 68 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Test Senaryoları ve Sonuçlar}
+
+Test paketinden, farklı düzey ve teknikleri temsil eden dokuz senaryo seçilmiştir. Tablo~\ref{tab:senaryo} her senaryonun girdisini, beklenen sonucunu ve gerçekleşen sonucunu vermektedir. Senaryolar 16.12.2026 tarihinde yerel ortamda (Windows, Python~3.13.14, pytest~9.2.0) çalıştırılmıştır; terminal çıktısı Şekil~\ref{fig:pytest}'te verilmiştir. Dokuz senaryonun tamamı (parametrik çalıştırmalarla birlikte 15 test) beklenen sonucu vermiş, paketin tamamı (68 test) yaklaşık 8 saniyede başarıyla tamamlanmıştır. Sistem testinde uygulamanın ürettiği metrikler, Bölüm~\ref{sec:ek-bulgular}'deki yeniden çalıştırma değerleriyle aynıdır.
+
+\begin{table*}[!t]
+\caption{Test Senaryoları: Beklenen ve Gerçekleşen Sonuçlar}
+\label{tab:senaryo}
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}l p{3.3cm} p{2.0cm} p{3.9cm} p{3.9cm} p{2.0cm}@{}}
+\toprule
+No & Senaryo (test fonksiyonu) & Düzey / teknik & Girdi & Beklenen sonuç & Gerçekleşen \\
+\midrule
+S1 & Eksik sütunlu CSV reddedilir (\kod{test\_\allowbreak{}eksik\_\allowbreak{}sutunlu\_\allowbreak{}dosya\_\allowbreak{}hata\_\allowbreak{}verir}) & Birim / kara kutu & Yalnızca \kod{brand} ve \kod{price} sütunu olan CSV & \kod{ValueError} (``eksik sütunlar'') & \kod{ValueError} alındı; geçti \\
+S2 & Fiyat metni sayıya çevrilir (\kod{test\_\allowbreak{}fiyat\_\allowbreak{}metinden\_\allowbreak{}sayiya\_\allowbreak{}cevrilir}) & Birim / kara kutu & ``\$10,300'' ve ``\$2,954,083'' & \num{10300} ve \num{2954083} & \num{10300} ve \num{2954083}; geçti \\
+S3 & Boş gösterimler eksik değer olur (\kod{test\_\allowbreak{}bos\_\allowbreak{}gosterimler\_\allowbreak{}nan\_\allowbreak{}yapilir}) & Birim / parametrik & ``'', ``--'', ``-'', ``N/A'', ``na'', ``None'' & Altı durumda da NaN & 6/6 durumda NaN; geçti \\
+S4 & Veri sızıntısı yok (\kod{test\_\allowbreak{}veri\_\allowbreak{}sizintisi\_\allowbreak{}yok\_\allowbreak{}imputer\_\allowbreak{}egitimden\_\allowbreak{}ogrenir}) & Birim / beyaz kutu & Eğitim kümesiyle eğitilmiş ön işleme nesnesi & Doldurma medyanı ve ölçekleme ortalaması eğitim kümesininkine eşit & Değerler eşit; geçti \\
+S5 & Görülmemiş kategori (\kod{test\_\allowbreak{}bilinmeyen\_\allowbreak{}kategori\_\allowbreak{}hata\_\allowbreak{}vermez}) & Birim / kara kutu, sınır değer & Marka ``HiçGörülmemişMarka'', yakıt türü eksik & Hata yok, 1 satırlık dönüşmüş çıktı & 1 satır üretildi; geçti \\
+S6 & Negatif tahmin kırpılır (\kod{test\_\allowbreak{}negatif\_\allowbreak{}tahmin\_\allowbreak{}sifira\_\allowbreak{}kirpilir}) & Birim / beyaz kutu (sahte nesne) & Sahte modelin tahmini $[-5;\ 0;\ 12{,}5]$ & $[0;\ 0;\ 12{,}5]$ & $[0;\ 0;\ 12{,}5]$; geçti \\
+S7 & Özgün metrikler korunur (\kod{test\_\allowbreak{}notebook\_\allowbreak{}performansi\_\allowbreak{}korunuyor}) & Entegrasyon / regresyon & Gerçek veri, \kod{random\_state} $= 42$, iki model & LR MAE \num{19967.905}, RF RMSE \num{135226.566} (göreli tolerans $10^{-3}$) & LR MAE \num{19967.915}, RF RMSE \num{135231.022}; geçti \\
+S8 & Uçtan uca çalışma (\kod{test\_\allowbreak{}uctan\_\allowbreak{}uca\_\allowbreak{}calisma\_\allowbreak{}ve\_\allowbreak{}ciktilar}) & Sistem / kara kutu & \kod{python -m arac\_fiyat --cikti <geçici klasör>} & Çıkış kodu 0; 2 satırlık sonuç tablosu ve 20 satırlık tahmin CSV'si; tahminler $\geq 0$ & Çıkış kodu 0; iki dosya beklenen yapıda; geçti \\
+S9 & Olmayan veri dosyası (\kod{test\_\allowbreak{}olmayan\_\allowbreak{}csv\_\allowbreak{}anlasilir\_\allowbreak{}hata\_\allowbreak{}verir}) & Sistem / kara kutu, negatif & \kod{--csv yok.csv} & Çıkış kodu 1, ``Veri seti bulunamadı'' mesajı, çıktı dosyası yok & Çıkış kodu 1, mesaj yazıldı, dosya oluşmadı; geçti \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{pytest_cikti.pdf}
+\caption{Tablo~\ref{tab:senaryo}'daki senaryoların \kod{pytest -v} ile ve tüm test paketinin \kod{pytest -q} ile çalıştırılmasının terminal çıktısı (yalnızca uzun dosya yolları kısaltılmıştır).}
+\label{fig:pytest}
+\end{figure}
+
+\subsection{Testlerin Hata Yakalama Yeteneği}
+
+Tüm testlerin geçmesi, testlerin hataları yakalayabildiğini tek başına göstermez. Bu nedenle kodun bir kopyasına bilinçli olarak iki hata eklenmiş (mutasyon testi~\cite{jia2011}) ve test paketi yeniden çalıştırılmıştır (Tablo~\ref{tab:mutasyon}). Negatif tahminleri sıfıra kırpan satırın kaldırılması (M1), beyaz kutu testi S6 tarafından yakalanmıştır. Boş değer listesinden ``--'' gösteriminin çıkarılması (M2) ise üç test tarafından yakalanmıştır: eksik değer sayısını denetleyen veri kalitesi testi ve iki modelin özgün metriklerini denetleyen regresyon testleri (S7). Bu hata, S3 senaryosu tarafından yakalanamamıştır; çünkü parametrik test, girdilerini sınanan koddaki listeden almaktadır ve listeden çıkarılan değer için test hiç üretilmemiştir. Bu bulgu, beklenen değerlerin sınanan koddan bağımsız tanımlanması gerektiğini ve farklı düzeylerdeki testlerin birbirini tamamladığını göstermektedir.
+
+\begin{table}[!t]
+\caption{Bilinçli Olarak Eklenen Hatalar ve Test Paketinin Sonucu}
+\label{tab:mutasyon}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l p{2.75cm} p{3.1cm} r@{}}
+\toprule
+No & Eklenen hata & Başarısız olan testler & Sonuç \\
+\midrule
+M1 & \kod{tahmin\_et} içinde sıfıra kırpma kaldırıldı & \kod{test\_\allowbreak{}negatif\_\allowbreak{}tahmin\_\allowbreak{}sifira\_\allowbreak{}kirpilir} (S6) & 1/68 \\
+M2 & \kod{BOS\_\allowbreak{}DEGERLER} listesinden ``--'' çıkarıldı & \kod{test\_\allowbreak{}temiz\_\allowbreak{}veri\_\allowbreak{}eksik\_\allowbreak{}deger\_\allowbreak{}sayilari}; \kod{test\_\allowbreak{}notebook\_\allowbreak{}performansi\_\allowbreak{}korunuyor} (2 model, S7) & 3/67 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Test çalışmasının sınırlılıkları şunlardır: kod kapsamı ölçülmemiştir; mutasyon testi yalnızca iki elle seçilmiş hatayla yapılmıştır; regresyon testleri sabit bir rastgele tohum ve tek bir veri setine bağlıdır.
+
+% =====================================================================
 \section{SONUÇ}\label{sec:sonuc}
 
-Bu çalışmada 4.009 ikinci el araç ilanı üzerinde, bilgi sızıntısını önleyen bir işlem hattıyla Doğrusal Regresyon ve Rastgele Orman modelleri karşılaştırılmıştır. Özgün sonuçlara göre LR MAE bakımından (\num{19967.905}~USD), RF ise RMSE (\num{135226.566}~USD) ve \Rkare{} (\num{0.105}) bakımından daha iyidir; aradaki farklar küçüktür ve metriğe bağlıdır. Ek analizler, düşük \Rkare{} değerlerinin başlıca nedeninin test kümesine düşen ve fiyatı 1 milyon USD'yi aşan üç kayıt olduğunu, bu kayıtların hariç tutulduğu duyarlılık analizinde \Rkare{} değerinin \num{0.631} (LR) ve \num{0.654} (RF) olduğunu göstermiştir; bu değerler genel model başarısının kanıtı değildir. Kilometre, model yılı ve marka en etkili özniteliklerdir; \kod{clean\_title} ise modele katkı sağlamamaktadır.
+Bu çalışmada 4.009 ikinci el araç ilanı üzerinde, bilgi sızıntısını önleyen bir işlem hattıyla Doğrusal Regresyon ve Rastgele Orman modelleri karşılaştırılmıştır. Özgün sonuçlara göre LR MAE bakımından (\num{19967.905}~USD), RF ise RMSE (\num{135226.566}~USD) ve \Rkare{} (\num{0.105}) bakımından daha iyidir; aradaki farklar küçüktür ve metriğe bağlıdır. Ek analizler, düşük \Rkare{} değerlerinin başlıca nedeninin test kümesine düşen ve fiyatı 1 milyon USD'yi aşan üç kayıt olduğunu, bu kayıtların hariç tutulduğu duyarlılık analizinde \Rkare{} değerinin \num{0.631} (LR) ve \num{0.654} (RF) olduğunu göstermiştir; bu değerler genel model başarısının kanıtı değildir. Kilometre, model yılı ve marka en etkili özniteliklerdir; \kod{clean\_title} ise modele katkı sağlamamaktadır. Yazılım tarafında proje, UML diyagramlarıyla modellenen ve komut satırından çalıştırılabilen bir Python paketine dönüştürülmüştür. PyTest ile birim, entegrasyon ve sistem düzeyinde yazılan 68 testin ve seçilen dokuz senaryonun tamamı geçmiş, bilinçli olarak eklenen iki hata da test paketi tarafından yakalanmıştır.
 
-Gelecek çalışmalarda tekrarlı $k$-katlı çapraz doğrulama ile daha güvenilir bir değerlendirme yapılması, uç kayıtların kaynağından kontrol edilmesi, eksik değerlerin anlamlı kategorilerle işlenmesi, motor bilgisinden beygir gücü ve motor hacmi gibi özniteliklerin çıkarılması, RF hiperparametrelerinin ayarlanması ve logaritmik geri dönüşüm yanlılığının düzeltilmesi~\cite{duan1983} önerilmektedir.
+Gelecek çalışmalarda tekrarlı $k$-katlı çapraz doğrulama ile daha güvenilir bir değerlendirme yapılması, uç kayıtların kaynağından kontrol edilmesi, eksik değerlerin anlamlı kategorilerle işlenmesi, motor bilgisinden beygir gücü ve motor hacmi gibi özniteliklerin çıkarılması, RF hiperparametrelerinin ayarlanması ve logaritmik geri dönüşüm yanlılığının düzeltilmesi~\cite{duan1983} önerilmektedir. Test tarafında kod kapsamının ölçülmesi ve mutasyon testinin otomatik bir araçla genişletilmesi planlanmaktadır.
 
 % =====================================================================
 \bibliographystyle{IEEEtran}
