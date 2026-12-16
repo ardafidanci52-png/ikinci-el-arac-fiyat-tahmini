@@ -4,6 +4,13 @@
 
 Bu depo, ikinci el araç ilanlarının özelliklerinden ilan fiyatını tahmin eden bir makine öğrenmesi projesini içerir. Projede Doğrusal Regresyon ve Rastgele Orman modelleri karşılaştırılır.
 
+## Proje hakkında ve amacı
+
+İkinci el araç piyasasında fiyatlar; aracın markası, modeli, üretim yılı, kilometresi ve teknik özellikleri gibi birçok etkene bağlı olarak değişir. Projenin amacı bu değişkenleri kullanarak araç fiyatlarını tahmin eden bir makine öğrenmesi sistemi geliştirmek ve farklı algoritmaların performansını karşılaştırmaktır.
+
+- **Linear Regression:** araç özellikleri ile fiyat arasındaki doğrusal ilişkiyi modeller.
+- **Random Forest Regressor:** çok sayıda karar ağacının tahminlerini birleştirir.
+
 Marmara Üniversitesi, Teknik Bilimler MYO, Bilgisayar Programcılığı — *Yazılım Temellerine Giriş* dersi final projesi.
 **Ekip:** Arda FİDANCI, Görkem YILMAZ, Burak Kerem ÇAKUBAY
 
@@ -129,6 +136,30 @@ Testler her `push` ve `pull request` işleminde [GitHub Actions](https://github.
 
 IEEE konferans şablonundaki (IEEEtran) makale `ieee_makale/` klasöründedir. Derleme talimatları [`ieee_makale/README.md`](ieee_makale/README.md) dosyasındadır. Overleaf'e yüklemek için `ieee_makale_overleaf.zip` dosyasını kullanın.
 
-## 6. Lisans ve kaynak
+## 6. Proje aşamaları
+
+1. Veri setinin temin edilmesi ve incelenmesi
+2. Eksik verilerin kontrol edilmesi
+3. Veri temizleme ve ön işleme
+4. Keşifsel veri analizi ve görselleştirme (`fiyat_dagilimi.png`, `kilometre_fiyat.png`, `yil_fiyat.png`)
+5. Eğitim ve test verilerinin ayrılması
+6. Makine öğrenmesi modellerinin eğitilmesi
+7. Tahmin sonuçlarının elde edilmesi
+8. Model performanslarının MAE, RMSE ve R² ile karşılaştırılması
+9. Kodun test edilebilir pakete dönüştürülmesi ve PyTest ile otomatik testler (final)
+
+Veri setindeki 12 sütun: `brand`, `model`, `model_year`, `milage`, `fuel_type`, `engine`, `transmission`, `ext_col`, `int_col`, `accident`, `clean_title`, `price`. Modelde bunlardan 8'i kullanılır (bkz. tablo, başta).
+
+## 7. Proje yönetimi
+
+Geliştirme süreci GitHub Projects üzerinde Kanban yöntemiyle takip edilmektedir: [Kanban Panosu](https://github.com/users/ardafidanci52-png/projects/2/views/1)
+
+## 8. Proje ekibi
+
+- Arda Fidancı
+- Görkem Yılmaz
+- Burak Kerem Çakubay
+
+## 9. Lisans ve kaynak
 
 Veri seti: Taeef Najib, *Used Car Price Prediction Dataset*, Kaggle, CC BY 4.0.
