@@ -1,7 +1,7 @@
 $ pytest -v <senaryo testleri, Tablo VI>
 ============================= test session starts =============================
-platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\ardaf\OneDrive\Desktop\Proje\.venv\Scripts\python.exe
-rootdir: C:\Users\ardaf\OneDrive\Desktop\Proje
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- ...\Proje\.venv\Scripts\python.exe
+rootdir: ...\Proje
 configfile: pytest.ini
 collecting ... collected 15 items
 
